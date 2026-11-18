@@ -1,0 +1,24 @@
+// Logical architecture (report 4.2.1) mapped to the Python packages of the implementation.
+digraph Layers {
+  graph [rankdir=TB, fontname="Helvetica", compound=true, nodesep=0.3, ranksep=0.5, label="Layered architecture → Python packages (lms/…)", labelloc=t, fontsize=16];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor=white];
+  subgraph cluster_p { label="Presentation layer (Flask blueprints + Jinja2, MVC)"; style="rounded,filled"; fillcolor="#E8F0FE";
+    reader [label="web/reader.py\nReader portal"]; staff [label="web/staff.py\nLibrarian desk"]; kiosk [label="web/kiosk.py\nKiosk UI"]; admin [label="web/admin.py\nAdministration"]; tpl [label="templates/ · static/"]; }
+  subgraph cluster_b { label="Business layer (Facades + domain model)"; style="rounded,filled"; fillcolor="#E6F4EA";
+    cat [label="catalog/\nCatalogService\nTitle, Copy (State)"]; mem [label="member/\nMemberService\nMember, StaffAccount"];
+    circ [label="circulation/\nCirculationService\nLoan, Reservation"]; fin [label="finance/\nFinePaymentService\nFineCalculator (Strategy)\nFine, Payment"];
+    adm [label="admin/\nAccount-, Settings-,\nReportService"]; rules [label="rules/\nLendingRules\n(BR1–BR12 from settings)"]; }
+  subgraph cluster_i { label="Integration layer (Adapter / Observer)"; style="rounded,filled"; fillcolor="#FEF7E0";
+    gw [label="integration/payment.py\nPaymentGateway adapter\n(HMAC-SHA256)"]; mail [label="integration/mail.py\nOutbox / SMTP adapter"]; noti [label="integration/notification.py\nNotificationService\n(event listener)"]; }
+  subgraph cluster_d { label="Persistence layer (Repository)"; style="rounded,filled"; fillcolor="#FCE8E6";
+    repo [label="persistence/repositories.py\n10 repositories, optimistic lock"]; mig [label="persistence/migrations/\nV1__schema.sql, V2__…sql"]; db [shape=cylinder, label="SQLite\n(PostgreSQL schema in sql/)"]; }
+  subgraph cluster_x { label="Cross-cutting"; style="rounded,filled"; fillcolor="#F1F3F4";
+    sec [label="security/\nauth, roles, CSRF,\nsession timeout"]; common [label="common/\nDatabase tx, EventBus,\nAppClock, errors"]; i18n [label="i18n/\nEN / VI messages"]; }
+  root [label="services.py — composition root\n(wires all objects; create_app in __init__.py)", fillcolor="#FFFFFF", style="rounded,dashed"];
+  reader -> circ [lhead=cluster_b, ltail=cluster_p, label="  calls facades only", fontsize=10];
+  circ -> repo [ltail=cluster_b, lhead=cluster_d, label="  repositories", fontsize=10];
+  fin -> gw [ltail=cluster_b, lhead=cluster_i, label=" adapters / events", fontsize=10];
+  repo -> db; mig -> db;
+  root -> cat [lhead=cluster_b, style=dashed, arrowhead=open];
+  sec -> reader [style=invis];
+}

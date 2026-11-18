@@ -1,0 +1,81 @@
+erDiagram
+  TITLE ||--o{ COPY : "has"
+  TITLE ||--o{ RESERVATION : "is reserved"
+  MEMBER ||--o{ LOAN : "borrows"
+  COPY ||--o{ LOAN : "is lent in"
+  MEMBER ||--o{ RESERVATION : "makes"
+  COPY |o--o{ RESERVATION : "held for"
+  LOAN ||--o{ FINE : "causes"
+  MEMBER ||--o{ FINE : "owes"
+  MEMBER ||--o{ PAYMENT : "pays"
+  STAFF_ACCOUNT |o--o{ PAYMENT : "receives cash"
+  PAYMENT ||--|{ PAYMENT_FINE : ""
+  FINE ||--o{ PAYMENT_FINE : ""
+  TITLE { int title_id PK
+    varchar isbn
+    varchar name
+    varchar authors
+    varchar category
+    smallint year }
+  COPY { int copy_id PK
+    int title_id FK
+    varchar barcode UK
+    varchar status "Available|Borrowed|Reserved|Lost|Withdrawn"
+    varchar location
+    int version "optimistic lock" }
+  MEMBER { int member_id PK
+    varchar university_id UK
+    varchar card_id UK
+    varchar full_name
+    varchar type "Student|Lecturer"
+    varchar email UK
+    varchar status "Active|Suspended"
+    varchar password_hash
+    varchar pin_hash
+    smallint failed_pin_count
+    boolean kiosk_locked
+    varchar activation_token UK "V2" }
+  STAFF_ACCOUNT { int staff_id PK
+    varchar email UK
+    varchar role "Librarian|Administrator"
+    varchar password_hash
+    varchar status "Active|Disabled" }
+  LOAN { int loan_id PK
+    int member_id FK
+    int copy_id FK "one Active per copy (partial UK)"
+    date borrow_date
+    date due_date
+    date return_date
+    smallint renew_count
+    varchar channel "Desk|Kiosk"
+    varchar status "Active|Returned" }
+  RESERVATION { int reservation_id PK
+    int member_id FK
+    int title_id FK
+    int held_copy_id FK
+    timestamp created_at
+    varchar status "Waiting|Ready|Fulfilled|Cancelled|Expired"
+    timestamp hold_until }
+  FINE { int fine_id PK
+    int member_id FK
+    int loan_id FK
+    varchar reason "Overdue|Damage|Lost"
+    bigint amount "VND >= 0"
+    varchar status "Unpaid|Paid" }
+  PAYMENT { int payment_id PK
+    int member_id FK
+    int received_by FK "Cash only"
+    varchar method "Online|Cash"
+    bigint amount "> 0"
+    varchar gateway_reference UK "Online only"
+    varchar status "Pending|Successful|Failed|Cancelled" }
+  PAYMENT_FINE { int payment_id PK
+    int fine_id PK }
+  SETTING { varchar key PK
+    varchar value }
+  AUDIT_LOG { int entry_id PK
+    varchar user_type
+    int user_id
+    varchar action
+    timestamp created_at
+    text details }

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status with context %}
+{% block content %}
+<div class="card receipt printable">
+  <h1>{{ t('receipt.title') }} #{{ r.payment.payment_id }}</h1>
+  <dl class="grid-dl">
+    <dt>{{ t('col.member') }}</dt><dd>{{ r.member.full_name }} ({{ r.member.card_id }})</dd>
+    <dt>{{ t('col.date') }}</dt><dd>{{ fdatetime(r.payment.completed_at or r.payment.created_at) }}</dd>
+    <dt>{{ t('col.method') }}</dt><dd>{{ t('method.' ~ r.payment.method) }}</dd>
+    <dt>{{ t('col.status') }}</dt><dd>{{ status(r.payment.status) }}</dd>
+    {% if r.payment.gateway_reference %}<dt>{{ t('col.reference') }}</dt><dd><code>{{ r.payment.gateway_reference }}</code></dd>{% endif %}
+    {% if r.staff %}<dt>{{ t('receipt.received_by') }}</dt><dd>{{ r.staff.full_name }}</dd>{% endif %}
+  </dl>
+  <table class="table">
+    <thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.reason') }}</th><th class="num">{{ t('col.amount') }}</th></tr></thead>
+    <tbody>{% for f in r.fines %}<tr><td>{{ f.title_name }} <small><code>{{ f.barcode }}</code></small></td><td>{{ t('reason.' ~ f.reason) }}</td><td class="num">{{ vnd(f.amount) }}</td></tr>{% endfor %}</tbody>
+    <tfoot>
+      <tr><td colspan="2" class="num"><strong>{{ t('col.total') }}</strong></td><td class="num"><strong>{{ vnd(r.payment.amount) }}</strong></td></tr>
+      {% if received is defined %}<tr><td colspan="2" class="num">{{ t('cash.received') }}</td><td class="num">{{ vnd(received) }}</td></tr><tr><td colspan="2" class="num"><strong>{{ t('cash.change') }}</strong></td><td class="num"><strong>{{ vnd(change) }}</strong></td></tr>{% endif %}
+    </tfoot>
+  </table>
+  <p class="noprint"><button class="btn" onclick="window.print()">{{ t('common.print') }}</button> <a href="{{ back }}">{{ t('common.back') }}</a></p>
+</div>
+{% endblock %}

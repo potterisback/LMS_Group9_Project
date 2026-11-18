@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ t('app.name') }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">{{ t('nav.skip') }}</a>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('reader.search') }}"><span class="logo" aria-hidden="true">LMS</span> {{ t('app.name') }}</a>
+  <nav aria-label="{{ t('nav.main') }}">
+    {% if actor and actor.type == 'Staff' %}
+      <a href="{{ url_for('staff.dashboard') }}">{{ t('nav.dashboard') }}</a>
+      <a href="{{ url_for('staff.borrow') }}">{{ t('nav.borrow') }}</a>
+      <a href="{{ url_for('staff.return_book') }}">{{ t('nav.return') }}</a>
+      <a href="{{ url_for('staff.members') }}">{{ t('nav.members') }}</a>
+      <a href="{{ url_for('staff.titles') }}">{{ t('nav.catalog') }}</a>
+      <a href="{{ url_for('staff.cash') }}">{{ t('nav.fines') }}</a>
+      <a href="{{ url_for('staff.reports') }}">{{ t('nav.reports') }}</a>
+      {% if actor.role == 'Administrator' %}
+        <a href="{{ url_for('admin.accounts') }}">{{ t('nav.accounts') }}</a>
+        <a href="{{ url_for('admin.settings') }}">{{ t('nav.settings') }}</a>
+      {% endif %}
+    {% else %}
+      <a href="{{ url_for('reader.search') }}">{{ t('nav.search') }}</a>
+      {% if actor %}
+        <a href="{{ url_for('reader.my_loans') }}">{{ t('nav.my_loans') }}</a>
+        <a href="{{ url_for('reader.my_reservations') }}">{{ t('nav.my_reservations') }}</a>
+        <a href="{{ url_for('reader.my_fines') }}">{{ t('nav.my_fines') }}</a>
+        <a href="{{ url_for('reader.my_payments') }}">{{ t('nav.my_payments') }}</a>
+      {% endif %}
+    {% endif %}
+  </nav>
+  <div class="userbox">
+    <span class="langs"><a href="{{ url_for('reader.set_lang', code='en', next=request.full_path) }}" {% if lang=='en' %}aria-current="true"{% endif %}>EN</a> | <a href="{{ url_for('reader.set_lang', code='vi', next=request.full_path) }}" {% if lang=='vi' %}aria-current="true"{% endif %}>VI</a></span>
+    {% if actor %}
+      <span class="who">{{ actor.name }} <small>({{ t('role.' ~ actor.role) }})</small></span>
+      <form method="post" action="{{ url_for('reader.logout') }}" class="inline">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="link">{{ t('nav.logout') }}</button>
+      </form>
+    {% else %}
+      <a class="btn small" href="{{ url_for('reader.login') }}">{{ t('nav.login') }}</a>
+    {% endif %}
+  </div>
+</header>
+<main id="main" class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}" role="{{ 'alert' if cat=='error' else 'status' }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">{{ t('app.footer') }} · {{ fdate(today) }}</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

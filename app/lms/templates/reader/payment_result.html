@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf, status with context %}
+{% block content %}
+<div class="card narrow">
+  {% if payment.status == 'Successful' %}
+    <h1 class="ok">{{ t('pay.success') }}</h1>
+    <p>{{ t('pay.success_text', amount=payment.amount) }}</p>
+  {% elif payment.status == 'Pending' %}
+    <h1>{{ t('pay.pending') }}</h1>
+    <p>{{ t('pay.pending_text') }}</p>
+    {% if actor and actor.type == 'Member' %}
+    <form method="post" action="{{ url_for('reader.check_payment', ref=payment.gateway_reference) }}">{{ csrf() }}<button class="btn secondary">{{ t('pay.check_status') }}</button></form>
+    {% endif %}
+  {% elif payment.status == 'Cancelled' %}
+    <h1>{{ t('pay.cancelled') }}</h1><p>{{ t('pay.unpaid_stay') }}</p>
+  {% else %}
+    <h1 class="danger">{{ t('pay.failed') }}</h1><p>{{ t('pay.unpaid_stay') }}</p>
+  {% endif %}
+  <dl class="grid-dl"><dt>{{ t('col.reference') }}</dt><dd><code>{{ payment.gateway_reference }}</code></dd><dt>{{ t('col.status') }}</dt><dd>{{ status(payment.status) }}</dd><dt>{{ t('col.amount') }}</dt><dd>{{ vnd(payment.amount) }}</dd></dl>
+  {% if receipt and payment.status == 'Successful' %}<p><a class="btn secondary" href="{{ url_for('reader.my_receipt', payment_id=payment.payment_id) }}">{{ t('receipt.view') }}</a></p>{% endif %}
+  {% if payment.status in ['Failed','Cancelled'] %}<p><a class="btn" href="{{ url_for('reader.my_fines') }}">{{ t('pay.retry') }}</a></p>{% endif %}
+  <p><a href="{{ url_for('reader.my_fines') }}">{{ t('nav.my_fines') }}</a></p>
+</div>
+{% endblock %}

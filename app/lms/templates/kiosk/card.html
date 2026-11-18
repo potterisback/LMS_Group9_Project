@@ -1,0 +1,10 @@
+{% extends "kiosk/base.html" %}
+{% block active %}data-active="1"{% endblock %}
+{% block content %}
+<ol class="steps"><li class="on">{{ t('kiosk.step_card') }}</li><li>{{ t('kiosk.step_pin') }}</li><li>{{ t('kiosk.step_books') }}</li></ol>
+<h1 class="kiosk-h">{{ t('kiosk.scan_card') }}</h1>
+<form method="post" class="kiosk-form">{% from "fragments/macros.html" import csrf with context %}{{ csrf() }}
+  <label class="sr" for="card">{{ t('col.card') }}</label><input id="card" name="card" class="kinput" autofocus autocomplete="off" placeholder="LIB000001">
+  <button class="kbtn">{{ t('common.next') }}</button></form>
+<form method="post" action="{{ url_for('kiosk.cancel') }}">{{ csrf() }}<button class="kbtn ghost">{{ t('common.cancel') }}</button></form>
+{% endblock %}

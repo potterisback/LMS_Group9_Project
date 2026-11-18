@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card receipt printable">
+  <h1>{{ t(kind) }}</h1>
+  <p>{{ member.full_name }} · {{ t('col.card') }} {{ member.card_id }} · {{ fdate(today) }}</p>
+  <table class="table"><thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.barcode') }}</th><th>{{ t('col.due') }}</th></tr></thead>
+  <tbody>{% for l in loans %}<tr><td>{{ l.title_name }}</td><td><code>{{ l.barcode }}</code></td><td><strong>{{ fdate(l.due_date) }}</strong></td></tr>{% endfor %}</tbody></table>
+  <p class="noprint"><button class="btn" onclick="window.print()">{{ t('common.print') }}</button> <a href="{{ back }}">{{ t('common.back') }}</a></p>
+</div>
+{% endblock %}

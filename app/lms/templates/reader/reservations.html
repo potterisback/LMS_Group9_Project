@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status, csrf with context %}
+{% block content %}
+<h1>{{ t('reservations.title') }}</h1>
+{% if not reservations %}<div class="card empty">{{ t('reservations.none') }}</div>{% else %}
+<table class="table">
+  <thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.created') }}</th><th>{{ t('col.status') }}</th><th>{{ t('reservations.info') }}</th><th></th></tr></thead>
+  <tbody>
+  {% for r in reservations %}
+    <tr><td>{{ r.title_name }}</td><td>{{ fdatetime(r.created_at) }}</td><td>{{ status(r.status) }}</td>
+      <td>{% if r.status == 'Waiting' %}{{ t('reservations.position', n=r.position) }}{% elif r.status == 'Ready' %}{{ t('reservations.ready', barcode=r.held_barcode, until=fdatetime(r.hold_until)) }}{% endif %}</td>
+      <td>{% if r.status in ['Waiting','Ready'] %}<form method="post" action="{{ url_for('reader.cancel_reservation', reservation_id=r.reservation_id) }}">{{ csrf() }}<button class="btn small secondary">{{ t('common.cancel') }}</button></form>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block content %}
+<div class="card narrow" role="dialog" aria-labelledby="res-h">
+  <h1 id="res-h">{{ t('reserve.title') }}</h1>
+  <p><strong>{{ p.title.name }}</strong></p>
+  <p>{{ t('reserve.position', position=p.position) }}</p>
+  <p class="note">{{ t('reserve.hold_rule', days=p.hold_days) }}</p>
+  <form method="post">{{ csrf() }}
+    <button class="btn" name="action" value="confirm">{{ t('reserve.confirm') }}</button>
+    <button class="btn secondary" name="action" value="cancel">{{ t('common.cancel') }}</button>
+  </form>
+</div>
+{% endblock %}

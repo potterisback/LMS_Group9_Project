@@ -1,0 +1,10 @@
+{% extends "kiosk/base.html" %}
+{% block timer %}{% endblock %}
+{% block content %}
+<div class="kcard receipt printable"><h1>{{ t(kind) }}</h1>{% if name %}<p>{{ name }}</p>{% endif %}
+<ul class="plain big">{% for l in loans %}<li>{{ l.title_name }} <code>{{ l.barcode }}</code>{% if l.status == 'Active' %} — {{ t('col.due') }} <strong>{{ fdate(l.due_date) }}</strong>{% else %} — {{ t('status.Returned') }}{% endif %}</li>{% endfor %}</ul>
+{% if fines %}<p class="danger">{{ t('kiosk.fine_created', amount=fines) }}</p>{% endif %}
+{% if emailed %}<p>✉ {{ t('kiosk.emailed') }}</p>{% else %}<p class="noprint"><button class="kbtn" onclick="window.print()">🖨 {{ t('common.print') }}</button></p>{% endif %}
+</div>
+<a class="kbtn" href="{{ url_for('kiosk.home') }}" id="done-link" data-auto="10">{{ t('kiosk.done') }}</a>
+{% endblock %}

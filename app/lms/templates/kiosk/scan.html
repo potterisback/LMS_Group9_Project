@@ -1,0 +1,19 @@
+{% extends "kiosk/base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block active %}data-active="1"{% endblock %}
+{% block content %}
+<ol class="steps"><li class="done">{{ t('kiosk.step_card') }}</li><li class="done">{{ t('kiosk.step_pin') }}</li><li class="on">{{ t('kiosk.step_books') }}</li></ol>
+<p class="kiosk-note">{{ t('kiosk.hello', name=state.name) }}</p>
+{% if check %}
+  <div class="kcard"><h2>{{ check.title_name }}</h2><p><code>{{ check.barcode }}</code></p><p class="big">{{ t('borrow.due', date=fdate(check.due_date)) }}</p>
+  <form method="post" action="{{ url_for('kiosk.borrow_confirm') }}">{{ csrf() }}<button class="kbtn" autofocus>{{ t('kiosk.confirm_borrow') }}</button></form>
+  <a class="kbtn ghost" href="{{ url_for('kiosk.borrow_scan') }}">{{ t('common.cancel') }}</a></div>
+{% else %}
+  <h1 class="kiosk-h">{{ t('kiosk.scan_book') }}</h1>
+  <form method="post" class="kiosk-form">{{ csrf() }}<label class="sr" for="barcode">{{ t('col.barcode') }}</label><input id="barcode" name="barcode" class="kinput" autofocus autocomplete="off" placeholder="T01-C1"><button class="kbtn">{{ t('common.next') }}</button></form>
+{% endif %}
+{% if loans %}<div class="kcard"><h2>{{ t('kiosk.borrowed_now') }}</h2><ul class="plain big">{% for l in loans %}<li>✔ {{ l.title_name }} — {{ t('col.due') }} {{ fdate(l.due_date) }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" action="{{ url_for('kiosk.borrow_finish') }}" class="kiosk-finish">{{ csrf() }}
+  <button class="kbtn" name="receipt" value="print">🖨 {{ t('kiosk.finish_print') }}</button>
+  <button class="kbtn alt" name="receipt" value="email">✉ {{ t('kiosk.finish_email') }}</button></form>
+{% endblock %}

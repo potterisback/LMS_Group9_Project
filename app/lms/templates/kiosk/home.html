@@ -1,0 +1,10 @@
+{% extends "kiosk/base.html" %}
+{% block timer %}{% endblock %}
+{% block content %}
+<h1 class="kiosk-h">{{ t('kiosk.welcome') }}</h1>
+<div class="kiosk-choice">
+  <a class="kbtn" href="{{ url_for('kiosk.borrow_card') }}">📚 {{ t('kiosk.borrow') }}</a>
+  <a class="kbtn alt" href="{{ url_for('kiosk.return_scan') }}">↩ {{ t('kiosk.return') }}</a>
+</div>
+<p class="kiosk-note">{{ t('kiosk.help') }}</p>
+{% endblock %}

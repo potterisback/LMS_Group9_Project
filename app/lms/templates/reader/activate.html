@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block content %}
+<div class="card narrow">
+  <h1>{{ t('activate.title') }}</h1>
+  {% if member %}
+  <p>{{ t('activate.intro', name=member.full_name, card=member.card_id) }}</p>
+  <form method="post">
+    {{ csrf() }}
+    <div class="field"><label for="password">{{ t('field.password') }} <small>({{ t('activate.pw_rule') }})</small></label><input id="password" name="password" type="password" minlength="8" required autocomplete="new-password"></div>
+    <div class="field"><label for="password2">{{ t('activate.repeat') }}</label><input id="password2" name="password2" type="password" minlength="8" required autocomplete="new-password"></div>
+    <div class="field"><label for="pin">{{ t('activate.pin') }} <small>({{ t('activate.pin_rule') }})</small></label><input id="pin" name="pin" type="password" inputmode="numeric" pattern="\d{4,6}" required></div>
+    <button class="btn wide">{{ t('activate.button') }}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

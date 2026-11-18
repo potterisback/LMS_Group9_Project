@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> Pending : reader starts online payment (UC014 step 5)
+  [*] --> Successful : cash recorded (UC015)
+  Pending --> Successful : signed SUCCESS, amount matches → fines Paid, receipt
+  Pending --> Failed : DECLINED (E3)
+  Pending --> Failed : bad signature / amount (E5) → PAYMENT_FLAGGED
+  Pending --> Cancelled : reader cancels at gateway (E2)
+  Pending --> Pending : no result yet (E4) → job queries gateway
+  Successful --> [*]
+  Failed --> [*]
+  Cancelled --> [*]
+  note right of Successful : Final states never change.\nReplayed results are ignored (NFR-07).

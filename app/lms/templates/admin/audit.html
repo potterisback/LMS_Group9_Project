@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ t('audit.title') }}</h1>
+<form method="get" class="card row"><input name="action" value="{{ action or '' }}" placeholder="LOAN_CREATED, PAYMENT_FLAGGED, ..." aria-label="{{ t('audit.action') }}"><button class="btn secondary">{{ t('search.apply') }}</button></form>
+<table class="table small"><thead><tr><th>#</th><th>{{ t('col.date') }}</th><th>{{ t('audit.user') }}</th><th>{{ t('audit.action') }}</th><th>{{ t('audit.details') }}</th></tr></thead>
+<tbody>{% for e in entries %}<tr><td>{{ e.entry_id }}</td><td>{{ fdatetime(e.created_at) }}</td><td>{{ e.user_type }} {{ e.user_id or '' }}</td><td><code>{{ e.action }}</code></td><td>{{ e.details }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

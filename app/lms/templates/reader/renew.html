@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block content %}
+<div class="card narrow" role="dialog" aria-labelledby="renew-h">
+  <h1 id="renew-h">{{ t('renew.title') }}</h1>
+  <p><strong>{{ p.loan.title_name }}</strong> (<code>{{ p.loan.barcode }}</code>)</p>
+  <dl class="grid-dl"><dt>{{ t('renew.current_due') }}</dt><dd>{{ fdate(p.old_due) }}</dd><dt>{{ t('renew.new_due') }}</dt><dd><strong>{{ fdate(p.new_due) }}</strong></dd></dl>
+  <form method="post">{{ csrf() }}
+    <button class="btn" name="action" value="confirm">{{ t('renew.confirm') }}</button>
+    <button class="btn secondary" name="action" value="cancel">{{ t('common.cancel') }}</button>
+  </form>
+</div>
+{% endblock %}

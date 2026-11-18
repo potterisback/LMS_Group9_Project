@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block content %}
+<h1>{{ t('fines.title') }}</h1>
+{% if not fines.items %}
+  <div class="card empty">{{ t('pay.no_fines') }}</div>
+{% else %}
+<form method="post" action="{{ url_for('reader.pay_fines') }}" id="payform">
+  {{ csrf() }}
+  <table class="table">
+    <thead><tr><th><span class="sr">{{ t('fines.select') }}</span></th><th>{{ t('col.title') }}</th><th>{{ t('col.reason') }}</th><th>{{ t('col.date') }}</th><th class="num">{{ t('col.amount') }}</th></tr></thead>
+    <tbody>
+    {% for f in fines.items %}
+      <tr><td><input type="checkbox" name="fine_id" value="{{ f.fine_id }}" data-amount="{{ f.amount }}" checked aria-label="{{ t('fines.select') }} {{ f.title_name }}"></td>
+        <td>{{ f.title_name }} <small class="muted"><code>{{ f.barcode }}</code></small></td><td>{{ t('reason.' ~ f.reason) }}</td><td>{{ fdatetime(f.created_at) }}</td><td class="num">{{ vnd(f.amount) }}</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><td colspan="4" class="num"><strong>{{ t('fines.selected_total') }}</strong></td><td class="num"><strong id="total">{{ vnd(fines.total) }}</strong></td></tr></tfoot>
+  </table>
+  <p class="note">{{ t('fines.gateway_note') }}</p>
+  <button class="btn">{{ t('fines.pay_online') }}</button>
+</form>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/app.js') }}"></script>{% endblock %}

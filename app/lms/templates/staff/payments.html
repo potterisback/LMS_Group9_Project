@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status, csrf with context %}
+{% block content %}
+<h1>{{ t('payments.staff_title') }}</h1>
+<div class="card"><form method="get" class="row"><input name="member" placeholder="{{ t('borrow.member_key') }}" aria-label="{{ t('borrow.member_key') }}"><button class="btn secondary">{{ t('common.find') }}</button></form></div>
+{% if flagged %}
+<div class="card warnbox"><h2>{{ t('payments.flagged') }}</h2><ul>{% for e in flagged %}<li>{{ fdatetime(e.created_at) }} — {{ e.details }}</li>{% endfor %}</ul></div>
+{% endif %}
+{% macro ptable(rows) %}
+<table class="table"><thead><tr><th>#</th><th>{{ t('col.date') }}</th><th>{{ t('col.member') }}</th><th>{{ t('col.method') }}</th><th>{{ t('col.status') }}</th><th class="num">{{ t('col.amount') }}</th><th></th></tr></thead>
+<tbody>{% for p in rows %}<tr><td>{{ p.payment_id }}</td><td>{{ fdatetime(p.completed_at or p.created_at) }}</td><td>{{ p.member_id }}</td><td>{{ t('method.' ~ p.method) }}</td><td>{{ status(p.status) }}</td><td class="num">{{ vnd(p.amount) }}</td><td><a href="{{ url_for('staff.receipt', payment_id=p.payment_id) }}">{{ t('receipt.reprint') }}</a></td></tr>{% endfor %}</tbody></table>
+{% endmacro %}
+{% if member %}<h2>{{ member.full_name }}</h2>{{ ptable(history) }}{% endif %}
+<h2>{{ t('payments.recent') }}</h2>
+<form method="post" action="{{ url_for('staff.check_pending') }}">{{ csrf() }}<button class="btn small secondary">{{ t('payments.check_pending') }}</button></form>
+{{ ptable(recent) }}
+{% endblock %}

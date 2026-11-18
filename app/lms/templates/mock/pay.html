@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sandbox Payment Gateway</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body class="gateway"><div class="gw-box">
+<p class="gw-badge">SANDBOX · simulated external Payment Gateway</p>
+<h1>Pay {{ vnd(info.amount) }}</h1>
+<p>{{ info.description }}<br>Reference <code>{{ ref }}</code></p>
+<p class="muted small">In a real gateway the card is entered here, on the gateway's own page. The library system never receives card data (NFR-12).</p>
+<div class="gw-card"><label>Card number<input value="4111 1111 1111 1111" disabled></label><label>Expiry<input value="12/29" disabled></label></div>
+<form method="post">{% from "fragments/macros.html" import csrf with context %}{{ csrf() }}<input type="hidden" name="ref" value="{{ ref }}">
+<p class="muted">Choose the outcome to test each flow of UC014:</p>
+<button class="btn" name="outcome" value="success">Pay (success)</button>
+<button class="btn secondary" name="outcome" value="decline">Decline (E3)</button>
+<button class="btn secondary" name="outcome" value="cancel">Cancel (E2)</button>
+<button class="btn secondary" name="outcome" value="timeout">Timeout (E4)</button>
+<button class="btn danger" name="outcome" value="tamper">Tampered result (E5)</button>
+</form></div></body></html>

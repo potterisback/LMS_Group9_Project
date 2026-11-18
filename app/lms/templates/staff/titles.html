@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ t('nav.catalog') }} <a class="btn small" href="{{ url_for('staff.title_new') }}">+ {{ t('title.new') }}</a></h1>
+<div class="card"><form method="get" class="row"><input name="q" value="{{ q }}" placeholder="{{ t('search.placeholder') }}" aria-label="{{ t('search.keyword') }}">
+<select name="by" aria-label="{{ t('search.by') }}">{% for c in ['title','author','subject','isbn'] %}<option value="{{ c }}" {% if by==c %}selected{% endif %}>{{ t('search.by_' ~ c) }}</option>{% endfor %}</select>
+<button class="btn secondary">{{ t('common.find') }}</button></form></div>
+<p class="muted">{{ t('search.found', count=result.total) }}</p>
+<table class="table"><thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.author') }}</th><th>{{ t('col.isbn') }}</th><th>{{ t('col.available') }}</th></tr></thead>
+<tbody>{% for b in result.items %}<tr><td><a href="{{ url_for('staff.title_edit', title_id=b.title_id) }}">{{ b.name }}</a></td><td>{{ b.authors or '' }}</td><td><code>{{ b.isbn or '' }}</code></td><td>{{ t('search.n_of_m', n=b.available, m=b.total) }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

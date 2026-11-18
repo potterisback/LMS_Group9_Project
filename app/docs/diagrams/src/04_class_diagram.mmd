@@ -1,0 +1,112 @@
+classDiagram
+  direction LR
+  class Title { +title_id: int
+    +name: str
+    +isbn: str
+    +authors: str
+    +category: str
+    +year: int }
+  class Copy { +copy_id: int
+    +barcode: str
+    +status: CopyStatus
+    +location: str
+    +version: int
+    +mark_borrowed()
+    +mark_available()
+    +mark_reserved()
+    +mark_lost()
+    +mark_withdrawn() }
+  class Member { +member_id: int
+    +card_id: str
+    +full_name: str
+    +type: Student|Lecturer
+    +status: Active|Suspended
+    +failed_pin_count: int
+    +kiosk_locked: bool
+    +register_wrong_pin(max) int
+    +reset_pin_counter() }
+  class StaffAccount { +staff_id: int
+    +role: Librarian|Administrator
+    +status: Active|Disabled
+    +is_admin() bool }
+  class Loan { +loan_id: int
+    +borrow_date: date
+    +due_date: date
+    +return_date: date
+    +renew_count: int
+    +channel: Desk|Kiosk
+    +is_overdue(today) bool
+    +overdue_days(on) int
+    +renew(days)
+    +close(on) }
+  class Reservation { +reservation_id: int
+    +status: Waiting|Ready|Fulfilled|Cancelled|Expired
+    +hold_until: datetime
+    +make_ready(copy, until)
+    +fulfil()
+    +cancel()
+    +expire() }
+  class Fine { +fine_id: int
+    +reason: Overdue|Damage|Lost
+    +amount: int VND
+    +status: Unpaid|Paid
+    +mark_paid() }
+  class Payment { +payment_id: int
+    +method: Online|Cash
+    +amount: int VND
+    +status: Pending|Successful|Failed|Cancelled
+    +gateway_reference: str
+    +mark_successful()
+    +mark_failed()
+    +mark_cancelled() }
+  class FineCalculator { +calculate(FineInput) FineItem[]
+    +total(FineInput) int }
+  class FineRule { <<interface>>
+    +apply(FineInput) FineItem? }
+  class OverdueFineRule
+  class DamageFeeRule
+  class LostCopyFeeRule
+  class LendingRules { +loan_limit
+    +loan_period_days
+    +renewal_limit
+    +fine_rate
+    +reservation_limit
+    +hold_days
+    +kiosk_timeout_seconds
+    +kiosk_max_pin_attempts }
+  class CirculationService { <<facade>>
+    +check_eligibility(member)
+    +confirm_borrow(actor, member, barcode, channel)
+    +confirm_return(actor, barcode, condition, channel)
+    +confirm_renew(actor, member, loan)
+    +confirm_reserve(actor, member, title) }
+  class FinePaymentService { <<facade>>
+    +start_online_payment()
+    +handle_gateway_result(result)
+    +record_cash()
+    +check_pending_payments() }
+  class PaymentGateway { <<interface>>
+    +create_payment(ref, amount, return_url)
+    +query_status(ref) }
+  class MockPaymentGateway
+  StaffAccount <|-- Administrator : role
+  Title "1" *-- "0..*" Copy
+  Member "1" -- "0..5" Loan : borrows
+  Copy "1" -- "0..*" Loan
+  Member "1" -- "0..3" Reservation
+  Title "1" -- "0..*" Reservation
+  Reservation --> "0..1" Copy : holds
+  Loan "1" -- "0..*" Fine
+  Member "1" -- "0..*" Payment
+  Payment "0..*" -- "1..*" Fine : pays
+  StaffAccount "0..1" -- "0..*" Payment : receives cash
+  FineCalculator o-- FineRule
+  FineRule <|.. OverdueFineRule
+  FineRule <|.. DamageFeeRule
+  FineRule <|.. LostCopyFeeRule
+  FineCalculator --> LendingRules
+  CirculationService --> FineCalculator
+  CirculationService --> LendingRules
+  FinePaymentService --> PaymentGateway
+  PaymentGateway <|.. MockPaymentGateway
+  class Administrator

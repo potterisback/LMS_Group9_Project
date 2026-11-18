@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status with context %}
+{% block content %}
+<h1>{{ t('payments.title') }}</h1>
+{% if not payments %}<div class="card empty">{{ t('payments.none') }}</div>{% else %}
+<table class="table">
+  <thead><tr><th>#</th><th>{{ t('col.date') }}</th><th>{{ t('col.method') }}</th><th>{{ t('col.status') }}</th><th class="num">{{ t('col.amount') }}</th><th></th></tr></thead>
+  <tbody>{% for p in payments %}<tr><td>{{ p.payment_id }}</td><td>{{ fdatetime(p.completed_at or p.created_at) }}</td><td>{{ t('method.' ~ p.method) }}</td><td>{{ status(p.status) }}</td><td class="num">{{ vnd(p.amount) }}</td><td><a href="{{ url_for('reader.my_receipt', payment_id=p.payment_id) }}">{{ t('receipt.view') }}</a></td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+{% endblock %}

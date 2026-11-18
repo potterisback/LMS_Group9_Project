@@ -1,0 +1,9 @@
+{% macro csrf() %}<input type="hidden" name="_csrf" value="{{ csrf_token() }}">{% endmacro %}
+{% macro status(s) %}<span class="badge st-{{ s|lower }}">{{ t('status.' ~ s) }}</span>{% endmacro %}
+{% macro field(name, label, value='', type='text', required=false, errors={}, extra='') %}
+<div class="field {% if errors.get(name) %}has-error{% endif %}">
+  <label for="f-{{ name }}">{{ label }}{% if required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+  <input id="f-{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value or '' }}" {% if required %}required aria-required="true"{% endif %} {{ extra|safe }}>
+  {% if errors.get(name) %}<span class="field-error">{{ t(errors.get(name)) }}</span>{% endif %}
+</div>
+{% endmacro %}

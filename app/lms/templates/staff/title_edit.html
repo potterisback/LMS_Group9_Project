@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf, field, status with context %}
+{% block content %}
+<h1>{% if d %}{{ d.title.name }}{% else %}{{ t('title.new') }}{% endif %}</h1>
+<form method="post" class="card form-grid">{{ csrf() }}<input type="hidden" name="action" value="update">
+  {{ field('name', t('col.title'), form.get('name'), required=true) }}
+  {{ field('authors', t('col.author'), form.get('authors')) }}
+  {{ field('isbn', t('col.isbn'), form.get('isbn')) }}
+  {{ field('publisher', t('col.publisher'), form.get('publisher')) }}
+  {{ field('year', t('col.year'), form.get('year'), type='number') }}
+  {{ field('category', t('search.category'), form.get('category')) }}
+  <div class="field full"><label for="f-description">{{ t('col.description') }}</label><textarea id="f-description" name="description" rows="3">{{ form.get('description') or '' }}</textarea></div>
+  <div class="actions"><button class="btn">{{ t('common.save') }}</button></div>
+</form>
+{% if d %}
+<div class="card">
+  <h2>{{ t('title.copies') }}</h2>
+  <table class="table"><thead><tr><th>{{ t('col.barcode') }}</th><th>{{ t('col.location') }}</th><th>{{ t('col.status') }}</th><th></th></tr></thead>
+  <tbody>{% for c in d.copies %}<tr><td><code>{{ c.barcode }}</code></td>
+    <td><form method="post" class="inline">{{ csrf() }}<input type="hidden" name="action" value="location"><input type="hidden" name="copy_id" value="{{ c.copy_id }}"><input name="location" value="{{ c.location or '' }}" size="10" aria-label="{{ t('col.location') }}"><button class="link">{{ t('common.save') }}</button></form></td>
+    <td>{{ status(c.status) }}</td>
+    <td class="btnrow">
+      {% if c.status == 'Available' %}<form method="post" class="inline">{{ csrf() }}<input type="hidden" name="copy_id" value="{{ c.copy_id }}"><button class="link" name="action" value="withdraw">{{ t('copy.withdraw') }}</button><button class="link" name="action" value="delete_copy">{{ t('common.delete') }}</button></form>{% endif %}
+      {% if c.status in ['Withdrawn','Lost'] %}<form method="post" class="inline">{{ csrf() }}<input type="hidden" name="copy_id" value="{{ c.copy_id }}"><button class="link" name="action" value="restore">{{ t('copy.restore') }}</button></form>{% endif %}
+      {% if c.status in ['Borrowed','Available','Reserved'] %}<form method="post" class="inline" action="{{ url_for('staff.declare_lost') }}">{{ csrf() }}<input type="hidden" name="barcode" value="{{ c.barcode }}"><input type="hidden" name="title_id" value="{{ d.title.title_id }}"><button class="link danger">{{ t('copy.lost') }}</button></form>{% endif %}
+    </td></tr>{% endfor %}</tbody></table>
+  <form method="post" class="row">{{ csrf() }}<input type="hidden" name="action" value="add_copy">
+    <input name="barcode" placeholder="{{ t('col.barcode') }}" aria-label="{{ t('col.barcode') }}" required><input name="location" placeholder="{{ t('col.location') }}" aria-label="{{ t('col.location') }}"><button class="btn secondary">+ {{ t('copy.add') }}</button></form>
+</div>
+<form method="post" onsubmit="return confirm('{{ t('common.sure') }}')">{{ csrf() }}<button class="btn danger small" name="action" value="delete">{{ t('title.delete') }}</button></form>
+{% endif %}
+{% endblock %}

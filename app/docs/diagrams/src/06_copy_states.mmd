@@ -1,0 +1,18 @@
+stateDiagram-v2
+  [*] --> Available : copy added (UC004)
+  Available --> Borrowed : loan confirmed (UC008/UC021)
+  Available --> Reserved : held for first Waiting reader (BR7)
+  Available --> Lost : declared lost
+  Available --> Withdrawn : withdrawn (UC004)
+  Borrowed --> Available : returned, no queue (UC009/UC022)
+  Borrowed --> Reserved : returned, reader waiting (BR7)
+  Borrowed --> Lost : declared lost, BR8 fee
+  Borrowed --> Withdrawn : returned Damaged (UC009 A3)
+  Reserved --> Borrowed : holder borrows (fulfils reservation)
+  Reserved --> Reserved : hold expired → next reader
+  Reserved --> Available : hold expired, queue empty / cancelled
+  Reserved --> Lost
+  Reserved --> Withdrawn
+  Lost --> Available : found
+  Lost --> Withdrawn
+  Withdrawn --> Available : back on shelf

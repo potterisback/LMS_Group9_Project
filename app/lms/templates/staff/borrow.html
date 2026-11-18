@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf, status with context %}
+{% block content %}
+<h1>{{ t('borrow.title') }}</h1>
+<div class="layout-2 wide-right">
+<section>
+  <div class="card">
+    <h2>1. {{ t('col.member') }}</h2>
+    <form method="get" action="{{ url_for('staff.borrow') }}" class="row">
+      <label class="sr" for="member">{{ t('borrow.member_key') }}</label>
+      <input id="member" name="member" placeholder="{{ t('borrow.member_key') }}" {% if not start %}autofocus{% endif %}>
+      <button class="btn secondary">{{ t('common.find') }}</button>
+    </form>
+    {% if start %}
+      {% set m = start.member %}
+      <p class="member-line"><strong>{{ m.full_name }}</strong> · {{ t('type.' ~ m.type) }} · {{ t('col.card') }} {{ m.card_id }} · {{ t('borrow.active_loans', n=start.loans|length) }}</p>
+      {% if start.eligibility.ok %}<div class="flash success">{{ t('borrow.eligible') }}</div>
+      {% else %}<div class="flash error">{{ t(start.eligibility.reason) }}{% if start.eligibility.reason == 'elig.unpaid_fines' %} — <a href="{{ url_for('staff.cash', member=m.card_id) }}">{{ t('cash.title') }}</a>{% endif %}</div>{% endif %}
+      {% if start.loans %}<details><summary>{{ t('borrow.current_loans') }}</summary><ul>{% for l in start.loans %}<li>{{ l.title_name }} — {{ t('col.due') }} {{ fdate(l.due_date) }}</li>{% endfor %}</ul></details>{% endif %}
+    {% endif %}
+  </div>
+  {% if start and start.eligibility.ok %}
+  <div class="card">
+    <h2>2. {{ t('col.copy') }}</h2>
+    <form method="post" action="{{ url_for('staff.borrow_check') }}" class="row">
+      {{ csrf() }}<label class="sr" for="barcode">{{ t('col.barcode') }}</label>
+      <input id="barcode" name="barcode" placeholder="{{ t('borrow.scan_copy') }}" autofocus>
+      <button class="btn secondary">{{ t('borrow.check') }}</button>
+    </form>
+    {% if check %}
+      <div class="confirm">
+        <p><strong>{{ check.title_name }}</strong> <small>{{ check.authors or '' }}</small><br><code>{{ check.barcode }}</code> · {{ t('borrow.due', date=fdate(check.due_date)) }}{% if check.fulfils_reservation %}<br><span class="badge st-ready">{{ t('borrow.fulfils') }}</span>{% endif %}</p>
+        <form method="post" action="{{ url_for('staff.borrow_confirm') }}">{{ csrf() }}<input type="hidden" name="barcode" value="{{ check.barcode }}"><button class="btn" autofocus>{{ t('borrow.confirm') }}</button></form>
+      </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+<aside class="card">
+  <h2>{{ t('borrow.session') }}</h2>
+  {% if session_loans %}
+    <ul class="plain">{% for l in session_loans %}<li><strong>{{ l.title_name }}</strong><br><small><code>{{ l.barcode }}</code> · {{ t('col.due') }} {{ fdate(l.due_date) }}</small></li>{% endfor %}</ul>
+    <form method="post" action="{{ url_for('staff.borrow_finish') }}">{{ csrf() }}<button class="btn wide">{{ t('borrow.finish') }}</button></form>
+  {% else %}<p class="muted">{{ t('borrow.no_session') }}</p>{% endif %}
+  {% if start %}<form method="post" action="{{ url_for('staff.borrow_cancel') }}">{{ csrf() }}<button class="link">{{ t('borrow.new_member') }}</button></form>{% endif %}
+</aside>
+</div>
+{% endblock %}

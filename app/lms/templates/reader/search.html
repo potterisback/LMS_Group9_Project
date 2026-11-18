@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status with context %}
+{% block title %}{{ t('search.title') }} · {{ t('app.name') }}{% endblock %}
+{% block content %}
+<h1>{{ t('search.title') }}</h1>
+<form class="searchbar" method="get" action="{{ url_for('reader.search') }}" role="search">
+  <label class="sr" for="q">{{ t('search.keyword') }}</label>
+  <input id="q" name="q" value="{{ q }}" placeholder="{{ t('search.placeholder') }}" autofocus>
+  <label class="sr" for="by">{{ t('search.by') }}</label>
+  <select id="by" name="by">
+    {% for c in ['title','author','subject','isbn'] %}<option value="{{ c }}" {% if by==c %}selected{% endif %}>{{ t('search.by_' ~ c) }}</option>{% endfor %}
+  </select>
+  <button class="btn">{{ t('search.go') }}</button>
+</form>
+<div class="layout-2">
+  <aside class="filters card">
+    <form method="get" action="{{ url_for('reader.search') }}">
+      <input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="by" value="{{ by }}">
+      <label for="category">{{ t('search.category') }}</label>
+      <select id="category" name="category">
+        <option value="">{{ t('search.all_categories') }}</option>
+        {% for c in categories %}<option {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+      <label class="check"><input type="checkbox" name="available" value="1" {% if available %}checked{% endif %}> {{ t('search.available_only') }}</label>
+      <label for="sort">{{ t('search.sort') }}</label>
+      <select id="sort" name="sort">
+        {% for sname in ['name','author','year'] %}<option value="{{ sname }}" {% if sort==sname %}selected{% endif %}>{{ t('search.sort_' ~ sname) }}</option>{% endfor %}
+      </select>
+      <button class="btn secondary">{{ t('search.apply') }}</button>
+    </form>
+  </aside>
+  <section>
+    {% if result %}
+      {% if result.total == 0 %}
+        <div class="card empty"><strong>{{ t('search.no_results') }}</strong><p>{{ t('search.no_results_hint') }}</p></div>
+      {% else %}
+        <p class="muted">{{ t('search.found', count=result.total) }}</p>
+        <table class="table">
+          <thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.author') }}</th><th>{{ t('col.isbn') }}</th><th>{{ t('col.available') }}</th><th></th></tr></thead>
+          <tbody>
+          {% for b in result.items %}
+            <tr>
+              <td><strong>{{ b.name }}</strong><br><small class="muted">{{ b.category or '' }}{% if b.year %} · {{ b.year }}{% endif %}</small></td>
+              <td>{{ b.authors or '' }}</td><td><code>{{ b.isbn or '' }}</code></td>
+              <td><span class="avail {% if b.available %}yes{% else %}no{% endif %}">{{ t('search.n_of_m', n=b.available, m=b.total) }}</span></td>
+              <td><a class="btn small secondary" href="{{ url_for('reader.title_details', title_id=b.title_id) }}">{{ t('search.details') }}</a></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% if result.pages > 1 %}
+        <nav class="pager" aria-label="{{ t('search.pages') }}">
+          {% for p in range(1, result.pages + 1) %}
+            {% if p == result.page %}<span aria-current="page">{{ p }}</span>{% else %}<a href="{{ url_for('reader.search', q=q, by=by, category=category, available='1' if available else None, sort=sort, page=p) }}">{{ p }}</a>{% endif %}
+          {% endfor %}
+        </nav>
+        {% endif %}
+      {% endif %}
+    {% elif not searched %}
+      <div class="card hint"><p>{{ t('search.intro') }}</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

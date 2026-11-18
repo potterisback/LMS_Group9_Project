@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t('kiosk.name') }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body class="kiosk" data-timeout="{{ kiosk_timeout }}" data-timeout-url="{{ url_for('kiosk.timeout') }}" {% block active %}{% endblock %}>
+<header class="kiosk-top">
+  <span class="brand"><span class="logo">LMS</span> {{ t('kiosk.name') }}</span>
+  {% block timer %}<span class="timer" aria-live="off">{{ t('kiosk.session_ends') }} <strong id="countdown">{{ kiosk_timeout }}</strong>s</span>{% endblock %}
+  <span class="langs"><a href="{{ url_for('reader.set_lang', code='en', next=request.full_path) }}">EN</a> | <a href="{{ url_for('reader.set_lang', code='vi', next=request.full_path) }}">VI</a></span>
+</header>
+<main class="kiosk-main">
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}<div class="flash {{ cat }} big" role="alert">{{ msg }}</div>{% endfor %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

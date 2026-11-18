@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status with context %}
+{% block content %}
+<h1>{{ t('nav.members') }} <a class="btn small" href="{{ url_for('staff.member_new') }}">+ {{ t('member.new') }}</a></h1>
+<div class="card"><form method="get" class="row"><input name="q" value="{{ q }}" placeholder="{{ t('member.search') }}" aria-label="{{ t('member.search') }}" autofocus><button class="btn secondary">{{ t('common.find') }}</button></form></div>
+{% if q and not members %}<div class="card empty">{{ t('member.not_found') }}</div>{% endif %}
+{% if members %}
+<table class="table"><thead><tr><th>{{ t('field.full_name') }}</th><th>{{ t('field.university_id') }}</th><th>{{ t('col.card') }}</th><th>{{ t('field.email') }}</th><th>{{ t('col.status') }}</th></tr></thead>
+<tbody>{% for m in members %}<tr><td><a href="{{ url_for('staff.member_detail', member_id=m.member_id) }}">{{ m.full_name }}</a></td><td>{{ m.university_id }}</td><td>{{ m.card_id }}</td><td>{{ m.email }}</td><td>{{ status(m.status) }}{% if m.kiosk_locked %} <span class="badge st-failed">{{ t('member.kiosk_locked') }}</span>{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% endif %}
+{% endblock %}

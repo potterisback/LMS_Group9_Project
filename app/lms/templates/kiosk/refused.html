@@ -1,0 +1,7 @@
+{% extends "kiosk/base.html" %}
+{% block timer %}{% endblock %}
+{% block content %}
+<h1 class="kiosk-h">{{ t('kiosk.cannot_borrow') }}</h1>
+{% if reason == 'elig.unpaid_fines' %}<p class="kiosk-note">{{ t('kiosk.pay_online_hint') }}</p>{% endif %}
+<a class="kbtn" href="{{ url_for('kiosk.home') }}">{{ t('kiosk.done') }}</a>
+{% endblock %}

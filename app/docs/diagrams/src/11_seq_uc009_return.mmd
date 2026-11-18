@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor L as Librarian / Kiosk
+  participant W as web/staff.py or web/kiosk.py
+  participant C as CirculationService
+  participant FC as FineCalculator (Strategy)
+  participant Rep as Repositories
+  participant B as EventBus
+  participant N as NotificationService
+  L->>W: scan copy barcode
+  W->>C: preview_return(barcode) (desk only)
+  C-->>W: overdue days, fine estimate
+  L->>W: condition Good / Damaged (kiosk: Unchecked)
+  W->>C: confirm_return(actor, barcode, condition, channel)
+  C->>Rep: loan.close(today)
+  C->>FC: calculate(due, today, condition)
+  FC-->>C: FineItems (Overdue BR4, Damage BR8)
+  C->>Rep: fines.add(...)
+  alt Damaged
+    C->>Rep: copy → Withdrawn
+  else first Waiting reservation (BR7)
+    C->>Rep: reservation.make_ready(copy, now + 3 days), copy → Reserved
+    C->>B: publish CopyReadyEvent (after commit)
+    B->>N: on_copy_ready → email reader
+  else
+    C->>Rep: copy → Available
+  end
+  C-->>W: ReturnResult (fines, new status, held for)

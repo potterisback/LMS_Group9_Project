@@ -1,0 +1,12 @@
+{% extends "kiosk/base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block active %}data-active="1"{% endblock %}
+{% block content %}
+<ol class="steps"><li class="done">{{ t('kiosk.step_card') }}</li><li class="on">{{ t('kiosk.step_pin') }}</li><li>{{ t('kiosk.step_books') }}</li></ol>
+<h1 class="kiosk-h">{{ t('kiosk.enter_pin') }}</h1>
+<form method="post" class="kiosk-form" id="pinform">{{ csrf() }}
+  <label class="sr" for="pin">PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" class="kinput" autofocus autocomplete="off" maxlength="6">
+  <div class="keypad" aria-hidden="true">{% for k in ['1','2','3','4','5','6','7','8','9','⌫','0','OK'] %}<button type="button" class="key" data-key="{{ k }}">{{ k }}</button>{% endfor %}</div>
+  <button class="kbtn">{{ t('common.next') }}</button></form>
+<form method="post" action="{{ url_for('kiosk.cancel') }}">{{ csrf() }}<button class="kbtn ghost">{{ t('common.cancel') }}</button></form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status with context %}
+{% block content %}
+<h1>{{ t('loans.title') }}</h1>
+{% if not eligibility.ok %}
+  <div class="flash warning">{{ t(eligibility.reason) }}{% if eligibility.reason == 'elig.unpaid_fines' %} — <a href="{{ url_for('reader.my_fines') }}">{{ t('fines.pay_now') }}</a>{% endif %}</div>
+{% endif %}
+{% if not loans %}<div class="card empty">{{ t('loans.none') }}</div>{% else %}
+<table class="table">
+  <thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.borrowed') }}</th><th>{{ t('col.due') }}</th><th>{{ t('col.status') }}</th><th></th></tr></thead>
+  <tbody>
+  {% for l in loans %}
+    <tr class="{% if l.overdue %}overdue{% endif %}">
+      <td><strong>{{ l.title_name }}</strong><br><small class="muted"><code>{{ l.barcode }}</code> · {{ t('channel.' ~ l.channel) }}</small></td>
+      <td>{{ fdate(l.borrow_date) }}</td>
+      <td>{{ fdate(l.due_date) }}{% if l.overdue %}<br><small class="danger">{{ t('loans.overdue_fine', amount=l.accruing_fine) }}</small>{% endif %}{% if l.renew_count %}<br><small class="muted">{{ t('loans.renewed') }}</small>{% endif %}</td>
+      <td>{% if l.status == 'Returned' %}{{ status('Returned') }} {{ fdate(l.return_date) }}{% else %}{{ status('Active') }}{% endif %}</td>
+      <td>{% if l.status == 'Active' %}<a class="btn small {% if not l.can_renew_hint %}disabled{% endif %}" href="{{ url_for('reader.renew', loan_id=l.loan_id) }}" {% if not l.can_renew_hint %}aria-disabled="true" title="{{ t('renew.not_possible') }}"{% endif %}>{{ t('renew.button') }}</a>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+// Use case diagram of report 2.2 (22 use cases, 5 actors). Graphviz approximation of UML.
+digraph UseCases {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.25, ranksep=1.2, label="Library Management System – use cases (22)", labelloc=t, fontsize=16];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [arrowhead=none, color="#555555"];
+  { rank=same; Reader [shape=box, style="rounded,filled", fillcolor="#E8F0FE", label="Reader\n(Student / Lecturer)"]; Guest [shape=box, style="rounded,filled", fillcolor="#E8F0FE", label="Guest"]; }
+  Librarian [shape=box, style="rounded,filled", fillcolor="#E6F4EA", label="Librarian"];
+  Admin [shape=box, style="rounded,filled", fillcolor="#E6F4EA", label="Administrator"];
+  Gateway [shape=box, style="rounded,filled", fillcolor="#FCE8E6", label="Payment Gateway\n(external)"];
+  Mail [shape=box, style="rounded,filled", fillcolor="#FCE8E6", label="Email Service\n(external)"];
+  Admin -> Librarian [arrowhead=empty, style=solid, label="is a", fontsize=9];
+  node [shape=ellipse, style=filled, fillcolor="#FFFFFF"];
+  subgraph cluster_cat { label="Catalog Management"; style="rounded"; color="#9AA0A6";
+    UC001 [label="UC001 Search Catalog", fillcolor="#FFF8E1"]; UC002 [label="UC002 View Book Details"]; UC003 [label="UC003 Manage Titles"]; UC004 [label="UC004 Manage Copies"]; }
+  subgraph cluster_mem { label="Member Management"; style="rounded"; color="#9AA0A6";
+    UC005 [label="UC005 Login"]; UC006 [label="UC006 Register Member", fillcolor="#FFF8E1"]; UC007 [label="UC007 Manage Member Account"]; }
+  subgraph cluster_circ { label="Circulation"; style="rounded"; color="#9AA0A6";
+    UC008 [label="UC008 Borrow Book", fillcolor="#FFF8E1"]; UC009 [label="UC009 Return Book", fillcolor="#FFF8E1"]; UC010 [label="UC010 Renew Loan", fillcolor="#FFF8E1"];
+    UC011 [label="UC011 Reserve Book", fillcolor="#FFF8E1"]; UC012 [label="UC012 View Loan History"]; UC020 [label="UC020 Verify Borrowing Eligibility"];
+    UC021 [label="UC021 Self-Service Borrow", fillcolor="#FFF8E1"]; UC022 [label="UC022 Self-Service Return", fillcolor="#FFF8E1"]; }
+  subgraph cluster_fin { label="Fines and Payment"; style="rounded"; color="#9AA0A6";
+    UC013 [label="UC013 Calculate Fine"]; UC014 [label="UC014 Pay Fine Online", fillcolor="#FFF8E1"]; UC015 [label="UC015 Record Cash Payment", fillcolor="#FFF8E1"]; UC016 [label="UC016 View Payment History"]; }
+  subgraph cluster_adm { label="Administration and Reports"; style="rounded"; color="#9AA0A6";
+    UC017 [label="UC017 Manage Librarian Accounts"]; UC018 [label="UC018 Configure Lending Rules"]; UC019 [label="UC019 Generate Reports"]; }
+  Guest -> UC001; Guest -> UC002; Guest -> UC022;
+  Reader -> {UC001 UC002 UC005 UC010 UC011 UC012 UC014 UC016 UC021 UC022};
+  Librarian -> {UC003 UC004 UC005 UC006 UC007 UC008 UC009 UC015 UC016 UC019};
+  Admin -> {UC017 UC018};
+  UC014 -> Gateway; UC006 -> Mail; UC011 -> Mail;
+  edge [style=dashed, arrowhead=open, fontsize=9, color="#1A73E8"];
+  UC008 -> UC020 [label="«include»"]; UC011 -> UC020 [label="«include»"]; UC021 -> UC020 [label="«include»"];
+  UC009 -> UC013 [label="«include»"]; UC022 -> UC013 [label="«include»"];
+  UC002 -> UC001 [label="«extend»"];
+}

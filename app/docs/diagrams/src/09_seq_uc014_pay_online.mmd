@@ -1,0 +1,35 @@
+sequenceDiagram
+  autonumber
+  actor M as Reader
+  participant W as web/reader.py
+  participant F as FinePaymentService
+  participant G as PaymentGateway adapter
+  participant GW as Payment Gateway (external)
+  participant B as EventBus
+  participant N as NotificationService
+  M->>W: select fines, Pay online
+  W->>F: start_online_payment(actor, member, fine_ids, return_url)
+  F->>F: Payment(Pending, unique gateway_reference), audit PAYMENT_STARTED
+  F->>G: create_payment(ref, amount, return_url)
+  G-->>F: gateway URL
+  F-->>W: (payment, gateway URL)
+  W-->>M: redirect to gateway (card entered there, NFR-12)
+  M->>GW: pay / cancel / decline
+  GW-->>M: redirect to /payments/return (ref, amount, status, sig)
+  M->>W: GET /payments/return
+  W->>F: handle_gateway_return(params)
+  F->>G: verify HMAC-SHA256 signature
+  alt not Pending any more (replay)
+    F-->>W: payment unchanged (NFR-07)
+  else signature or amount wrong (E5)
+    F->>F: Failed + PAYMENT_FLAGGED
+  else SUCCESS
+    F->>F: Successful, fines Paid (one transaction)
+    F->>B: publish PaymentCompletedEvent (after commit)
+    B->>N: on_payment_completed → email receipt
+  else DECLINED / CANCELLED
+    F->>F: Failed / Cancelled, fines stay Unpaid
+  else no result (E4 timeout)
+    F->>F: stays Pending – job later calls G.query_status
+  end
+  W-->>M: result page + receipt

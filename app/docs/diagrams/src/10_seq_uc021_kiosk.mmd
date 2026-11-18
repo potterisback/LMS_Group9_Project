@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor M as Reader at kiosk
+  participant K as web/kiosk.py<br/>(kiosk session, BR9)
+  participant MS as MemberService
+  participant C as CirculationService
+  participant N as NotificationService
+  M->>K: scan card
+  M->>K: enter PIN
+  K->>MS: kiosk_authenticate(card, pin)
+  alt wrong PIN (E1)
+    MS->>MS: failed_pin_count+1 (committed) – 3rd → kiosk_locked (BR10)
+    MS-->>K: wrong_pin(left) / locked
+  else suspended / unknown card (E2)
+    MS-->>K: see librarian → session ends
+  end
+  K->>C: check_eligibility(member) (UC020)
+  C-->>K: ok / reason (E3: fines → pay online hint)
+  loop each book
+    M->>K: scan barcode
+    K->>C: check_copy(member, barcode)
+    M->>K: Confirm
+    K->>C: confirm_borrow(member actor, member, barcode, Kiosk)
+  end
+  Note over K: no input for 60 s → session ends,<br/>unconfirmed copy discarded (BR9)
+  M->>K: Finish (print / email)
+  K->>N: send_loan_slip (email option)
+  K-->>M: slip, session closed

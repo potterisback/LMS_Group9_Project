@@ -1,0 +1,13 @@
+// Deployment: development (as run and tested) and target production (report 5.2).
+digraph Deployment {
+  graph [rankdir=LR, fontname="Helvetica", label="Deployment – as tested (left) and target production (right)", labelloc=t, fontsize=16, nodesep=0.4];
+  node [shape=box3d, fontname="Helvetica", fontsize=11, style=filled, fillcolor="#FFFFFF"];
+  subgraph cluster_dev { label="Development / course demo (tested)"; style="rounded,filled"; fillcolor="#E8F0FE";
+    pc [label="Laptop (Windows / macOS / Linux)\nPython 3.11+ · Flask 3"]; app1 [shape=component, label="lms (flask run :5000)\n+ background job thread"]; sq [shape=cylinder, label="instance/lms.sqlite3"]; mock [shape=component, label="Mock gateway pages\n/mock-gateway/*"]; out [shape=component, label="Email outbox\n/staff/outbox"];
+    pc -> app1 [arrowhead=none]; app1 -> sq; app1 -> mock; app1 -> out; }
+  subgraph cluster_prod { label="Target production (report 5.2.3)"; style="rounded,filled"; fillcolor="#E6F4EA";
+    br [label="Browsers: readers, librarians\n(HTTPS)"]; ki [label="Kiosk PC\n(full-screen browser,\ncard + barcode scanner)"];
+    rp [label="Reverse proxy (nginx)\nTLS termination"]; ap [label="App server\ngunicorn + lms\n(LMS_GATEWAY=real, MAIL=smtp)"];
+    pg [shape=cylinder, label="PostgreSQL 16\nsql/postgresql/schema.sql"]; pgw [label="Payment Gateway\n(VNPay / MoMo sandbox)"]; smtp [label="University SMTP"];
+    br -> rp [label="HTTPS"]; ki -> rp [label="HTTPS"]; rp -> ap; ap -> pg [label="SQL"]; ap -> pgw [label="HTTPS + HMAC"]; ap -> smtp [label="SMTP/TLS"]; }
+}

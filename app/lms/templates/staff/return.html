@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf, status with context %}
+{% block content %}
+<h1>{{ t('return.title') }}</h1>
+<div class="card">
+  <form method="get" class="row">
+    <label class="sr" for="barcode">{{ t('col.barcode') }}</label>
+    <input id="barcode" name="barcode" placeholder="{{ t('borrow.scan_copy') }}" {% if not preview %}autofocus{% endif %}>
+    <button class="btn secondary">{{ t('common.find') }}</button>
+  </form>
+</div>
+{% if preview %}
+<div class="card">
+  {% set l = preview.loan %}
+  <dl class="grid-dl">
+    <dt>{{ t('col.title') }}</dt><dd><strong>{{ l.title_name }}</strong> (<code>{{ l.barcode }}</code>)</dd>
+    <dt>{{ t('col.member') }}</dt><dd>{{ l.member_name }} ({{ l.card_id }})</dd>
+    <dt>{{ t('col.borrowed') }}</dt><dd>{{ fdate(l.borrow_date) }}</dd>
+    <dt>{{ t('col.due') }}</dt><dd {% if preview.overdue_days %}class="danger"{% endif %}>{{ fdate(l.due_date) }}{% if preview.overdue_days %} — {{ t('return.overdue_days', n=preview.overdue_days) }}, {{ t('return.fine_estimate', amount=preview.estimated_fine) }}{% endif %}</dd>
+  </dl>
+  <form method="post">{{ csrf() }}<input type="hidden" name="barcode" value="{{ l.barcode }}">
+    <fieldset><legend>{{ t('return.condition') }}</legend>
+      <label class="check"><input type="radio" name="condition" value="Good" checked> {{ t('condition.Good') }}</label>
+      <label class="check"><input type="radio" name="condition" value="Damaged"> {{ t('condition.Damaged') }}</label>
+    </fieldset>
+    <button class="btn" autofocus>{{ t('return.confirm') }}</button>
+  </form>
+</div>
+{% endif %}
+{% if result %}
+<div class="card">
+  <h2 class="ok">{{ t('return.done') }}</h2>
+  <p><strong>{{ result.loan.title_name }}</strong> — {{ result.loan.member_name }} · {{ t('return.new_status') }}: {{ status(result.new_status) }}</p>
+  {% if result.reserved_for %}<p class="note">{{ t('return.held_for', name=result.reserved_for, until=fdatetime(result.hold_until)) }}</p>{% endif %}
+  {% if result.fines %}
+    <table class="table"><tbody>{% for f in result.fines %}<tr><td>{{ t('reason.' ~ f.reason) }}</td><td class="num">{{ vnd(f.amount) }}</td></tr>{% endfor %}</tbody>
+    <tfoot><tr><td><strong>{{ t('col.total') }}</strong></td><td class="num"><strong>{{ vnd(result.total_fine) }}</strong></td></tr></tfoot></table>
+    <a class="btn" href="{{ url_for('staff.cash', member=result.loan.card_id) }}">{{ t('return.collect_cash') }}</a>
+    <span class="muted">{{ t('return.or_online') }}</span>
+  {% else %}<p>{{ t('return.no_fine') }}</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,212 @@
+﻿TC ID,Use case / area,Scenario,Level,Test (file::function),Result,Time (s),Run
+DB-01,6.1.5 DB integrity,schema and settings load,Database,tests/test_db_integrity.py::test_check_01_schema_and_settings_load,Passed,0.018,2026-11-18
+DB-02,6.1.5 DB integrity,second active loan for same copy refused,Database,tests/test_db_integrity.py::test_check_02_second_active_loan_for_same_copy_refused,Passed,0.026,2026-11-18
+DB-03,6.1.5 DB integrity,returned loan needs return date,Database,tests/test_db_integrity.py::test_check_03_returned_loan_needs_return_date,Passed,0.036,2026-11-18
+DB-04,6.1.5 DB integrity,closed loan then borrow again,Database,tests/test_db_integrity.py::test_check_04_closed_loan_then_borrow_again,Passed,0.033,2026-11-18
+DB-05,6.1.5 DB integrity,duplicate open reservation refused,Database,tests/test_db_integrity.py::test_check_05_duplicate_open_reservation_refused,Passed,0.026,2026-11-18
+DB-06,6.1.5 DB integrity,ready reservation needs held copy,Database,tests/test_db_integrity.py::test_check_06_ready_reservation_needs_held_copy,Passed,0.025,2026-11-18
+DB-07,6.1.5 DB integrity,cash payment needs librarian,Database,tests/test_db_integrity.py::test_check_07_cash_payment_needs_librarian,Passed,0.031,2026-11-18
+DB-08,6.1.5 DB integrity,online payment needs gateway reference,Database,tests/test_db_integrity.py::test_check_08_online_payment_needs_gateway_reference,Passed,0.023,2026-11-18
+DB-09,6.1.5 DB integrity,cash payment pays fine,Database,tests/test_db_integrity.py::test_check_09_cash_payment_pays_fine,Passed,0.030,2026-11-18
+DB-10,6.1.5 DB integrity,duplicate gateway reference refused,Database,tests/test_db_integrity.py::test_check_10_duplicate_gateway_reference_refused,Passed,0.037,2026-11-18
+NFR-07,Non-functional,replayed gateway result counts once,System / integration,tests/test_cross_cutting.py::test_NFR_07_replayed_gateway_result_counts_once,Passed,0.279,2026-11-18
+NFR-09,Non-functional,only salted hashes are stored,System / integration,tests/test_cross_cutting.py::test_NFR_09_only_salted_hashes_are_stored,Passed,0.292,2026-11-18
+NFR-12,Non-functional,no card data reaches the library,System / integration,tests/test_cross_cutting.py::test_NFR_12_no_card_data_reaches_the_library,Passed,0.368,2026-11-18
+NFR-14,Non-functional,member cannot open another members data,System / integration,tests/test_cross_cutting.py::test_NFR_14_member_cannot_open_another_members_data,Passed,0.431,2026-11-18
+NFR-17,Non-functional,language switch and vietnamese names,System / integration,tests/test_cross_cutting.py::test_NFR_17_language_switch_and_vietnamese_names,Passed,0.450,2026-11-18
+NFR-20,Non-functional,rule change applies without redeploy,System / integration,tests/test_cross_cutting.py::test_NFR_20_rule_change_applies_without_redeploy,Passed,0.322,2026-11-18
+NFR-23,Non-functional,local formats,System / integration,tests/test_cross_cutting.py::test_NFR_23_local_formats,Passed,0.397,2026-11-18
+TC-Cross-01,Cross-cutting,login lock after five wrong passwords,System / integration,tests/test_cross_cutting.py::test_TC_Cross_01_login_lock_after_five_wrong_passwords,Passed,0.734,2026-11-18
+TC-Cross-02,Cross-cutting,role checks are enforced and logged,System / integration,tests/test_cross_cutting.py::test_TC_Cross_02_role_checks_are_enforced_and_logged,Passed,0.543,2026-11-18
+TC-Cross-03,Cross-cutting,kiosk session expires after 60 seconds,System / integration,tests/test_cross_cutting.py::test_TC_Cross_03_kiosk_session_expires_after_60_seconds,Passed,0.440,2026-11-18
+TC-Cross-03,Cross-cutting,web session expires after 30 minutes,System / integration,tests/test_cross_cutting.py::test_TC_Cross_03_web_session_expires_after_30_minutes,Passed,0.368,2026-11-18
+TC-Cross-04,Cross-cutting,audit log one entry per action,System / integration,tests/test_cross_cutting.py::test_TC_Cross_04_audit_log_one_entry_per_action,Passed,0.281,2026-11-18
+TC-UC001-01,UC001,search by title keyword,System / integration,tests/test_uc001_search.py::test_TC_UC001_01_search_by_title_keyword,Passed,0.315,2026-11-18
+TC-UC001-02,UC001,search needs no login,System / integration,tests/test_uc001_search.py::test_TC_UC001_02_search_needs_no_login,Passed,0.302,2026-11-18
+TC-UC001-03,UC001,search by author subject isbn,System / integration,tests/test_uc001_search.py::test_TC_UC001_03_search_by_author_subject_isbn,Passed,0.304,2026-11-18
+TC-UC001-04,UC001,empty keyword with category,System / integration,tests/test_uc001_search.py::test_TC_UC001_04_empty_keyword_with_category,Passed,0.317,2026-11-18
+TC-UC001-05,UC001,select title reserve only when none available,System / integration,tests/test_uc001_search.py::test_TC_UC001_05_select_title_reserve_only_when_none_available,Passed,0.319,2026-11-18
+TC-UC001-06,UC001,filter available only,System / integration,tests/test_uc001_search.py::test_TC_UC001_06_filter_available_only,Passed,0.323,2026-11-18
+TC-UC001-07,UC001,invalid isbn,System / integration,tests/test_uc001_search.py::test_TC_UC001_07_invalid_isbn,Passed,0.371,2026-11-18
+TC-UC001-08,UC001,no result,System / integration,tests/test_uc001_search.py::test_TC_UC001_08_no_result,Passed,0.313,2026-11-18
+TC-UC001-09,UC001,database unavailable,System / integration,tests/test_uc001_search.py::test_TC_UC001_09_database_unavailable,Passed,0.308,2026-11-18
+TC-UC002-I1,UC002,title details with copies,System / integration,tests/test_other_use_cases.py::test_TC_UC002_I1_title_details_with_copies,Passed,0.326,2026-11-18
+TC-UC002-I2,UC002,unknown title,System / integration,tests/test_other_use_cases.py::test_TC_UC002_I2_unknown_title,Passed,0.315,2026-11-18
+TC-UC003-I1,UC003,add update title,System / integration,tests/test_other_use_cases.py::test_TC_UC003_I1_add_update_title,Passed,0.396,2026-11-18
+TC-UC003-I2,UC003,invalid title refused,System / integration,tests/test_other_use_cases.py::test_TC_UC003_I2_invalid_title_refused,Passed,0.290,2026-11-18
+TC-UC003-I3,UC003,title with copies cannot be deleted,System / integration,tests/test_other_use_cases.py::test_TC_UC003_I3_title_with_copies_cannot_be_deleted,Passed,0.301,2026-11-18
+TC-UC004-I1,UC004,add withdraw restore copy,System / integration,tests/test_other_use_cases.py::test_TC_UC004_I1_add_withdraw_restore_copy,Passed,0.293,2026-11-18
+TC-UC004-I2,UC004,borrowed copy cannot be withdrawn,System / integration,tests/test_other_use_cases.py::test_TC_UC004_I2_borrowed_copy_cannot_be_withdrawn,Passed,0.287,2026-11-18
+TC-UC004-I3,UC004,lost copy closes loan with fee,System / integration,tests/test_other_use_cases.py::test_TC_UC004_I3_lost_copy_closes_loan_with_fee,Passed,0.338,2026-11-18
+TC-UC005-I1,UC005,reader and staff login,System / integration,tests/test_other_use_cases.py::test_TC_UC005_I1_reader_and_staff_login,Passed,0.507,2026-11-18
+TC-UC005-I2,UC005,wrong password and disabled account,System / integration,tests/test_other_use_cases.py::test_TC_UC005_I2_wrong_password_and_disabled_account,Passed,0.359,2026-11-18
+TC-UC006-01,UC006,register a student,System / integration,tests/test_uc006_register.py::test_TC_UC006_01_register_a_student,Passed,0.283,2026-11-18
+TC-UC006-02,UC006,issue card later,System / integration,tests/test_uc006_register.py::test_TC_UC006_02_issue_card_later,Passed,0.568,2026-11-18
+TC-UC006-03,UC006,email cannot be sent,System / integration,tests/test_uc006_register.py::test_TC_UC006_03_email_cannot_be_sent,Passed,0.313,2026-11-18
+TC-UC006-04,UC006,missing required field,System / integration,tests/test_uc006_register.py::test_TC_UC006_04_missing_required_field,Passed,0.281,2026-11-18
+TC-UC006-05,UC006,duplicate university id,System / integration,tests/test_uc006_register.py::test_TC_UC006_05_duplicate_university_id,Passed,0.300,2026-11-18
+TC-UC006-06,UC006,database error,System / integration,tests/test_uc006_register.py::test_TC_UC006_06_database_error,Passed,0.274,2026-11-18
+TC-UC006-07,UC006,reader cannot register others,System / integration,tests/test_uc006_register.py::test_TC_UC006_07_reader_cannot_register_others,Passed,0.378,2026-11-18
+TC-UC007-I1,UC007,update suspend reactivate,System / integration,tests/test_other_use_cases.py::test_TC_UC007_I1_update_suspend_reactivate,Passed,0.348,2026-11-18
+TC-UC007-I2,UC007,duplicate email refused,System / integration,tests/test_other_use_cases.py::test_TC_UC007_I2_duplicate_email_refused,Passed,0.272,2026-11-18
+TC-UC007-I3,UC007,new pin and card page,System / integration,tests/test_other_use_cases.py::test_TC_UC007_I3_new_pin_and_card_page,Passed,0.464,2026-11-18
+TC-UC008-01,UC008,borrow one available copy,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_01_borrow_one_available_copy,Passed,0.373,2026-11-18
+TC-UC008-02,UC008,borrow several copies one session,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_02_borrow_several_copies_one_session,Passed,0.289,2026-11-18
+TC-UC008-03,UC008,loan limit reached by last copy,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_03_loan_limit_reached_by_last_copy,Passed,0.281,2026-11-18
+TC-UC008-04,UC008,copy reserved for this member,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_04_copy_reserved_for_this_member,Passed,0.293,2026-11-18
+TC-UC008-05,UC008,member not found,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_05_member_not_found,Passed,0.378,2026-11-18
+TC-UC008-06,UC008,suspended member,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_06_suspended_member,Passed,0.347,2026-11-18
+TC-UC008-07,UC008,member with unpaid fine,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_07_member_with_unpaid_fine,Passed,0.435,2026-11-18
+TC-UC008-08,UC008,member at 5 loans,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_08_member_at_5_loans,Passed,0.287,2026-11-18
+TC-UC008-09,UC008,copy already borrowed,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_09_copy_already_borrowed,Passed,0.276,2026-11-18
+TC-UC008-10,UC008,copy lost or withdrawn,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_10_copy_lost_or_withdrawn,Passed,0.285,2026-11-18
+TC-UC008-11,UC008,copy reserved for another member,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_11_copy_reserved_for_another_member,Passed,0.286,2026-11-18
+TC-UC008-12,UC008,database error rolls back,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_12_database_error_rolls_back,Passed,0.272,2026-11-18
+TC-UC008-13,UC008,two librarians borrow same copy,System / integration,tests/test_uc008_borrow.py::test_TC_UC008_13_two_librarians_borrow_same_copy,Passed,0.273,2026-11-18
+TC-UC009-01,UC009,return on time,System / integration,tests/test_uc009_return.py::test_TC_UC009_01_return_on_time,Passed,0.367,2026-11-18
+TC-UC009-02,UC009,return three days late,System / integration,tests/test_uc009_return.py::test_TC_UC009_02_return_three_days_late,Passed,0.296,2026-11-18
+TC-UC009-03,UC009,another reader waiting,System / integration,tests/test_uc009_return.py::test_TC_UC009_03_another_reader_waiting,Passed,0.268,2026-11-18
+TC-UC009-04,UC009,damaged copy,System / integration,tests/test_uc009_return.py::test_TC_UC009_04_damaged_copy,Passed,0.296,2026-11-18
+TC-UC009-05,UC009,unknown barcode,System / integration,tests/test_uc009_return.py::test_TC_UC009_05_unknown_barcode,Passed,0.319,2026-11-18
+TC-UC009-06,UC009,copy not on loan,System / integration,tests/test_uc009_return.py::test_TC_UC009_06_copy_not_on_loan,Passed,0.277,2026-11-18
+TC-UC009-07,UC009,database error keeps loan open,System / integration,tests/test_uc009_return.py::test_TC_UC009_07_database_error_keeps_loan_open,Passed,0.321,2026-11-18
+TC-UC009-08,UC009,notification failure does not undo return,System / integration,tests/test_uc009_return.py::test_TC_UC009_08_notification_failure_does_not_undo_return,Passed,0.310,2026-11-18
+TC-UC010-01,UC010,renew eligible loan,System / integration,tests/test_uc010_renew.py::test_TC_UC010_01_renew_eligible_loan,Passed,0.423,2026-11-18
+TC-UC010-02,UC010,cancel at prompt,System / integration,tests/test_uc010_renew.py::test_TC_UC010_02_cancel_at_prompt,Passed,0.367,2026-11-18
+TC-UC010-03,UC010,already renewed,System / integration,tests/test_uc010_renew.py::test_TC_UC010_03_already_renewed,Passed,0.361,2026-11-18
+TC-UC010-04,UC010,overdue loan,System / integration,tests/test_uc010_renew.py::test_TC_UC010_04_overdue_loan,Passed,0.290,2026-11-18
+TC-UC010-05,UC010,another reader waiting,System / integration,tests/test_uc010_renew.py::test_TC_UC010_05_another_reader_waiting,Passed,0.326,2026-11-18
+TC-UC010-06,UC010,suspended or unpaid fines,System / integration,tests/test_uc010_renew.py::test_TC_UC010_06_suspended_or_unpaid_fines,Passed,0.453,2026-11-18
+TC-UC010-07,UC010,not this readers loan,System / integration,tests/test_uc010_renew.py::test_TC_UC010_07_not_this_readers_loan,Passed,0.380,2026-11-18
+TC-UC010-08,UC010,already returned loan,System / integration,tests/test_uc010_renew.py::test_TC_UC010_08_already_returned_loan,Passed,0.330,2026-11-18
+TC-UC010-09,UC010,reservation placed after prompt,System / integration,tests/test_uc010_renew.py::test_TC_UC010_09_reservation_placed_after_prompt,Passed,0.297,2026-11-18
+TC-UC011-01,UC011,reserve title with no available copy,System / integration,tests/test_uc011_reserve.py::test_TC_UC011_01_reserve_title_with_no_available_copy,Passed,0.365,2026-11-18
+TC-UC011-02,UC011,cancel at confirmation,System / integration,tests/test_uc011_reserve.py::test_TC_UC011_02_cancel_at_confirmation,Passed,0.353,2026-11-18
+TC-UC011-03,UC011,title has available copy,System / integration,tests/test_uc011_reserve.py::test_TC_UC011_03_title_has_available_copy,Passed,0.288,2026-11-18
+TC-UC011-04,UC011,not eligible [m3-elig.suspended],System / integration,tests/test_uc011_reserve.py::test_TC_UC011_04_not_eligible[m3-elig.suspended],Passed,0.271,2026-11-18
+TC-UC011-04,UC011,not eligible [m4-elig.unpaid_fines],System / integration,tests/test_uc011_reserve.py::test_TC_UC011_04_not_eligible[m4-elig.unpaid_fines],Passed,0.282,2026-11-18
+TC-UC011-04,UC011,not eligible [m5-elig.reservation_limit],System / integration,tests/test_uc011_reserve.py::test_TC_UC011_04_not_eligible[m5-elig.reservation_limit],Passed,0.275,2026-11-18
+TC-UC011-05,UC011,duplicate loan or reservation,System / integration,tests/test_uc011_reserve.py::test_TC_UC011_05_duplicate_loan_or_reservation,Passed,0.277,2026-11-18
+TC-UC011-06,UC011,database error,System / integration,tests/test_uc011_reserve.py::test_TC_UC011_06_database_error,Passed,0.272,2026-11-18
+TC-UC011-07,UC011,queue order,System / integration,tests/test_uc011_reserve.py::test_TC_UC011_07_queue_order,Passed,0.272,2026-11-18
+TC-UC012-I1,UC012,reader sees own loans and history,System / integration,tests/test_other_use_cases.py::test_TC_UC012_I1_reader_sees_own_loans_and_history,Passed,0.359,2026-11-18
+TC-UC013-01,UC013,returned on due date,Unit,tests/test_unit_uc013_fine_calculator.py::test_TC_UC013_01_returned_on_due_date,Passed,0.000,2026-11-18
+TC-UC013-02,UC013,one day late,Unit,tests/test_unit_uc013_fine_calculator.py::test_TC_UC013_02_one_day_late,Passed,0.000,2026-11-18
+TC-UC013-03,UC013,three days late,Unit,tests/test_unit_uc013_fine_calculator.py::test_TC_UC013_03_three_days_late,Passed,0.000,2026-11-18
+TC-UC013-04,UC013,rate changed through settings,Unit,tests/test_unit_uc013_fine_calculator.py::test_TC_UC013_04_rate_changed_through_settings,Passed,0.000,2026-11-18
+TC-UC013-05,UC013,fine of returned loan is stable,Unit,tests/test_unit_uc013_fine_calculator.py::test_TC_UC013_05_fine_of_returned_loan_is_stable,Passed,0.000,2026-11-18
+TC-UC013-06,UC013,damage fee,Unit,tests/test_unit_uc013_fine_calculator.py::test_TC_UC013_06_damage_fee,Passed,0.000,2026-11-18
+TC-UC014-01,UC014,pay all fines through the web,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_01_pay_all_fines_through_the_web,Passed,0.381,2026-11-18
+TC-UC014-02,UC014,pay only some fines,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_02_pay_only_some_fines,Passed,0.302,2026-11-18
+TC-UC014-03,UC014,no unpaid fines,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_03_no_unpaid_fines,Passed,0.353,2026-11-18
+TC-UC014-04,UC014,cancel at gateway,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_04_cancel_at_gateway,Passed,0.296,2026-11-18
+TC-UC014-05,UC014,declined payment,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_05_declined_payment,Passed,0.393,2026-11-18
+TC-UC014-06,UC014,gateway timeout then status check,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_06_gateway_timeout_then_status_check,Passed,0.369,2026-11-18
+TC-UC014-07,UC014,tampered result,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_07_tampered_result,Passed,0.273,2026-11-18
+TC-UC014-08,UC014,same result delivered twice,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_08_same_result_delivered_twice,Passed,0.278,2026-11-18
+TC-UC014-09,UC014,duplicate gateway reference,System / integration,tests/test_uc014_pay_online.py::test_TC_UC014_09_duplicate_gateway_reference,Passed,0.296,2026-11-18
+TC-UC015-01,UC015,cash payment with change,System / integration,tests/test_uc015_cash.py::test_TC_UC015_01_cash_payment_with_change,Passed,0.387,2026-11-18
+TC-UC015-02,UC015,pay selected fines only,System / integration,tests/test_uc015_cash.py::test_TC_UC015_02_pay_selected_fines_only,Passed,0.287,2026-11-18
+TC-UC015-03,UC015,email receipt,System / integration,tests/test_uc015_cash.py::test_TC_UC015_03_email_receipt,Passed,0.352,2026-11-18
+TC-UC015-04,UC015,member not found,System / integration,tests/test_uc015_cash.py::test_TC_UC015_04_member_not_found,Passed,0.363,2026-11-18
+TC-UC015-05,UC015,no unpaid fines,System / integration,tests/test_uc015_cash.py::test_TC_UC015_05_no_unpaid_fines,Passed,0.357,2026-11-18
+TC-UC015-06,UC015,amount too low,System / integration,tests/test_uc015_cash.py::test_TC_UC015_06_amount_too_low,Passed,0.395,2026-11-18
+TC-UC015-07,UC015,librarian cancels,System / integration,tests/test_uc015_cash.py::test_TC_UC015_07_librarian_cancels,Passed,0.351,2026-11-18
+TC-UC015-08,UC015,database error records nothing,System / integration,tests/test_uc015_cash.py::test_TC_UC015_08_database_error_records_nothing,Passed,0.299,2026-11-18
+TC-UC015-09,UC015,receipt can be reprinted,System / integration,tests/test_uc015_cash.py::test_TC_UC015_09_receipt_can_be_reprinted,Passed,0.433,2026-11-18
+TC-UC015-10,UC015,borrowing unblocked after last fine,System / integration,tests/test_uc015_cash.py::test_TC_UC015_10_borrowing_unblocked_after_last_fine,Passed,0.319,2026-11-18
+TC-UC016-I1,UC016,payment history and receipt,System / integration,tests/test_other_use_cases.py::test_TC_UC016_I1_payment_history_and_receipt,Passed,0.376,2026-11-18
+TC-UC017-I1,UC017,create and disable librarian,System / integration,tests/test_other_use_cases.py::test_TC_UC017_I1_create_and_disable_librarian,Passed,0.478,2026-11-18
+TC-UC017-I2,UC017,last administrator is protected,System / integration,tests/test_other_use_cases.py::test_TC_UC017_I2_last_administrator_is_protected,Passed,0.276,2026-11-18
+TC-UC018-I1,UC018,change rules through the page,System / integration,tests/test_other_use_cases.py::test_TC_UC018_I1_change_rules_through_the_page,Passed,0.355,2026-11-18
+TC-UC018-I2,UC018,invalid value refused,System / integration,tests/test_other_use_cases.py::test_TC_UC018_I2_invalid_value_refused,Passed,0.285,2026-11-18
+TC-UC019-I1,UC019,overdue report and csv,System / integration,tests/test_other_use_cases.py::test_TC_UC019_I1_overdue_report_and_csv,Passed,0.367,2026-11-18
+TC-UC019-I2,UC019,popular titles and anonymous activity,System / integration,tests/test_other_use_cases.py::test_TC_UC019_I2_popular_titles_and_anonymous_activity,Passed,0.271,2026-11-18
+TC-UC020-I1,UC020,eligibility rules [m1-None],System / integration,tests/test_other_use_cases.py::test_TC_UC020_I1_eligibility_rules[m1-None],Passed,0.274,2026-11-18
+TC-UC020-I1,UC020,eligibility rules [m2-elig.loan_limit],System / integration,tests/test_other_use_cases.py::test_TC_UC020_I1_eligibility_rules[m2-elig.loan_limit],Passed,0.292,2026-11-18
+TC-UC020-I1,UC020,eligibility rules [m3-elig.suspended],System / integration,tests/test_other_use_cases.py::test_TC_UC020_I1_eligibility_rules[m3-elig.suspended],Passed,0.346,2026-11-18
+TC-UC020-I1,UC020,eligibility rules [m4-elig.unpaid_fines],System / integration,tests/test_other_use_cases.py::test_TC_UC020_I1_eligibility_rules[m4-elig.unpaid_fines],Passed,0.337,2026-11-18
+TC-UC021-01,UC021,basic kiosk borrow,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_01_basic_kiosk_borrow,Passed,0.397,2026-11-18
+TC-UC021-02,UC021,borrow a second copy,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_02_borrow_a_second_copy,Passed,0.369,2026-11-18
+TC-UC021-03,UC021,copy reserved for this reader,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_03_copy_reserved_for_this_reader,Passed,0.386,2026-11-18
+TC-UC021-04,UC021,email slip,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_04_email_slip,Passed,0.373,2026-11-18
+TC-UC021-05,UC021,three wrong pins lock the kiosk,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_05_three_wrong_pins_lock_the_kiosk,Passed,0.606,2026-11-18
+TC-UC021-06,UC021,counter reset after correct pin,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_06_counter_reset_after_correct_pin,Passed,0.524,2026-11-18
+TC-UC021-07,UC021,unknown or suspended card,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_07_unknown_or_suspended_card,Passed,0.287,2026-11-18
+TC-UC021-08,UC021,not eligible,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_08_not_eligible,Passed,0.426,2026-11-18
+TC-UC021-09,UC021,unreadable barcode,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_09_unreadable_barcode,Passed,0.347,2026-11-18
+TC-UC021-10,UC021,copy not available or held for another,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_10_copy_not_available_or_held_for_another,Passed,0.353,2026-11-18
+TC-UC021-11,UC021,inactivity discards unconfirmed loan,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_11_inactivity_discards_unconfirmed_loan,Passed,0.376,2026-11-18
+TC-UC021-12,UC021,database error,System / integration,tests/test_uc021_kiosk_borrow.py::test_TC_UC021_12_database_error,Passed,0.350,2026-11-18
+TC-UC022-01,UC022,on time return without login,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_01_on_time_return_without_login,Passed,0.295,2026-11-18
+TC-UC022-02,UC022,overdue return creates fine,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_02_overdue_return_creates_fine,Passed,0.281,2026-11-18
+TC-UC022-03,UC022,return with waiting reservation,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_03_return_with_waiting_reservation,Passed,0.285,2026-11-18
+TC-UC022-04,UC022,return several books one receipt,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_04_return_several_books_one_receipt,Passed,0.292,2026-11-18
+TC-UC022-05,UC022,unreadable barcode,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_05_unreadable_barcode,Passed,0.051,2026-11-18
+TC-UC022-06,UC022,copy not on loan,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_06_copy_not_on_loan,Passed,0.277,2026-11-18
+TC-UC022-07,UC022,inactivity after a return,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_07_inactivity_after_a_return,Passed,0.283,2026-11-18
+TC-UC022-08,UC022,database error keeps loan open,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_08_database_error_keeps_loan_open,Passed,0.269,2026-11-18
+TC-UC022-09,UC022,no damage fee at the kiosk,System / integration,tests/test_uc022_kiosk_return.py::test_TC_UC022_09_no_damage_fee_at_the_kiosk,Passed,0.277,2026-11-18
+,architecture,domain model is framework free [catalog],Architecture,tests/test_architecture.py::test_domain_model_is_framework_free[catalog],Passed,0.001,2026-11-18
+,architecture,domain model is framework free [circulation],Architecture,tests/test_architecture.py::test_domain_model_is_framework_free[circulation],Passed,0.001,2026-11-18
+,architecture,domain model is framework free [finance],Architecture,tests/test_architecture.py::test_domain_model_is_framework_free[finance],Passed,0.001,2026-11-18
+,architecture,domain model is framework free [member],Architecture,tests/test_architecture.py::test_domain_model_is_framework_free[member],Passed,0.001,2026-11-18
+,architecture,every business package has a facade,Architecture,tests/test_architecture.py::test_every_business_package_has_a_facade,Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py0],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py0],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py1],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py1],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py2],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py2],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py3],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py3],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py4],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py4],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py5],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py5],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py6],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py6],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py7],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py7],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [__init__.py8],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[__init__.py8],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [actor.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[actor.py],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [clock.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[clock.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [db.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[db.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [domain.py0],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[domain.py0],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [domain.py1],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[domain.py1],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [domain.py2],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[domain.py2],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [domain.py3],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[domain.py3],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [errors.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[errors.py],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [events.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[events.py],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [events_types.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[events_types.py],Passed,0.000,2026-11-18
+,architecture,lower layers do not import presentation [fine_calculator.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[fine_calculator.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [formats.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[formats.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [lending_rules.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[lending_rules.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [mail.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[mail.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [notification.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[notification.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [payment.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[payment.py],Passed,0.001,2026-11-18
+,architecture,lower layers do not import presentation [repositories.py],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[repositories.py],Passed,0.006,2026-11-18
+,architecture,lower layers do not import presentation [service.py0],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[service.py0],Passed,0.002,2026-11-18
+,architecture,lower layers do not import presentation [service.py1],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[service.py1],Passed,0.003,2026-11-18
+,architecture,lower layers do not import presentation [service.py2],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[service.py2],Passed,0.005,2026-11-18
+,architecture,lower layers do not import presentation [service.py3],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[service.py3],Passed,0.003,2026-11-18
+,architecture,lower layers do not import presentation [service.py4],Architecture,tests/test_architecture.py::test_lower_layers_do_not_import_presentation[service.py4],Passed,0.003,2026-11-18
+,architecture,persistence does not call services [__init__.py],Architecture,tests/test_architecture.py::test_persistence_does_not_call_services[__init__.py],Passed,0.000,2026-11-18
+,architecture,persistence does not call services [repositories.py],Architecture,tests/test_architecture.py::test_persistence_does_not_call_services[repositories.py],Passed,0.005,2026-11-18
+,architecture,presentation does not reach persistence or integration [__init__.py],Architecture,tests/test_architecture.py::test_presentation_does_not_reach_persistence_or_integration[__init__.py],Passed,0.001,2026-11-18
+,architecture,presentation does not reach persistence or integration [admin.py],Architecture,tests/test_architecture.py::test_presentation_does_not_reach_persistence_or_integration[admin.py],Passed,0.002,2026-11-18
+,architecture,presentation does not reach persistence or integration [helpers.py],Architecture,tests/test_architecture.py::test_presentation_does_not_reach_persistence_or_integration[helpers.py],Passed,0.001,2026-11-18
+,architecture,presentation does not reach persistence or integration [kiosk.py],Architecture,tests/test_architecture.py::test_presentation_does_not_reach_persistence_or_integration[kiosk.py],Passed,0.003,2026-11-18
+,architecture,presentation does not reach persistence or integration [reader.py],Architecture,tests/test_architecture.py::test_presentation_does_not_reach_persistence_or_integration[reader.py],Passed,0.003,2026-11-18
+,architecture,presentation does not reach persistence or integration [staff.py],Architecture,tests/test_architecture.py::test_presentation_does_not_reach_persistence_or_integration[staff.py],Passed,0.006,2026-11-18
+,cross_cutting,anonymous user is sent to login,System / integration,tests/test_cross_cutting.py::test_anonymous_user_is_sent_to_login,Passed,0.304,2026-11-18
+,cross_cutting,csrf token is required when enabled,System / integration,tests/test_cross_cutting.py::test_csrf_token_is_required_when_enabled,Passed,0.390,2026-11-18
+,cross_cutting,security headers and health,System / integration,tests/test_cross_cutting.py::test_security_headers_and_health,Passed,0.021,2026-11-18
+,db_integrity,extra copy status and negative fine refused,Database,tests/test_db_integrity.py::test_extra_copy_status_and_negative_fine_refused,Passed,0.035,2026-11-18
+,db_integrity,extra foreign keys are enforced,Database,tests/test_db_integrity.py::test_extra_foreign_keys_are_enforced,Passed,0.037,2026-11-18
+,i18n,all used keys exist,Static (i18n),tests/test_i18n.py::test_all_used_keys_exist,Passed,0.012,2026-11-18
+,i18n,both languages present and placeholders match,Static (i18n),tests/test_i18n.py::test_both_languages_present_and_placeholders_match,Passed,0.001,2026-11-18
+,i18n,vietnamese page has no english fallback,Static (i18n),tests/test_i18n.py::test_vietnamese_page_has_no_english_fallback,Passed,0.068,2026-11-18
+,uc001_search,UC002 book details shows copies,System / integration,tests/test_uc001_search.py::test_UC002_book_details_shows_copies,Passed,0.310,2026-11-18
+,uc006_register,activation sets password and pin,System / integration,tests/test_uc006_register.py::test_activation_sets_password_and_pin,Passed,0.526,2026-11-18
+,uc011_reserve,BR7 hold expires and passes to next,System / integration,tests/test_uc011_reserve.py::test_BR7_hold_expires_and_passes_to_next,Passed,0.278,2026-11-18
+,uc014_pay_online,unknown gateway reference is flagged and refused,System / integration,tests/test_uc014_pay_online.py::test_unknown_gateway_reference_is_flagged_and_refused,Passed,0.263,2026-11-18
+,uc015_cash,reader cannot record cash,System / integration,tests/test_uc015_cash.py::test_reader_cannot_record_cash,Passed,0.302,2026-11-18
+,unit_domain,copy cannot be borrowed twice,Unit,tests/test_unit_domain.py::test_copy_cannot_be_borrowed_twice,Passed,0.000,2026-11-18
+,unit_domain,copy legal transitions,Unit,tests/test_unit_domain.py::test_copy_legal_transitions,Passed,0.000,2026-11-18
+,unit_domain,loan overdue and renew BR3,Unit,tests/test_unit_domain.py::test_loan_overdue_and_renew_BR3,Passed,0.000,2026-11-18
+,unit_domain,payment final states never change,Unit,tests/test_unit_domain.py::test_payment_final_states_never_change,Passed,0.000,2026-11-18
+,unit_domain,withdrawn copy cannot be borrowed,Unit,tests/test_unit_domain.py::test_withdrawn_copy_cannot_be_borrowed,Passed,0.000,2026-11-18
+,unit_domain,wrong pin locks after max attempts BR10,Unit,tests/test_unit_domain.py::test_wrong_pin_locks_after_max_attempts_BR10,Passed,0.000,2026-11-18

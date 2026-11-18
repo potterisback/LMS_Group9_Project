@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf, status, field with context %}
+{% block content %}
+<h1>{{ member.full_name }} {{ status(member.status) }}</h1>
+{% if created %}<div class="flash success">{{ t('member.created_box', member_id=member.member_id, card=member.card_id) }} <a class="btn small" href="{{ url_for('staff.member_card', member_id=member.member_id) }}" target="_blank">{{ t('member.print_card') }}</a></div>{% endif %}
+{% if not eligibility.ok %}<div class="flash warning">{{ t(eligibility.reason) }}</div>{% endif %}
+<div class="layout-2">
+<section class="card">
+  <h2>{{ t('member.account') }}</h2>
+  <dl class="grid-dl">
+    <dt>{{ t('col.member_id') }}</dt><dd>{{ member.member_id }}</dd>
+    <dt>{{ t('field.university_id') }}</dt><dd>{{ member.university_id }}</dd>
+    <dt>{{ t('col.card') }}</dt><dd>{{ member.card_id }} <a href="{{ url_for('staff.member_card', member_id=member.member_id) }}" target="_blank">{{ t('member.print_card') }}</a></dd>
+    <dt>{{ t('member.activated') }}</dt><dd>{{ t('common.yes') if member.password_hash else t('common.no') }}</dd>
+    <dt>{{ t('member.kiosk') }}</dt><dd>{% if member.kiosk_locked %}<span class="danger">{{ t('member.kiosk_locked') }}</span>{% else %}{{ t('member.kiosk_ok', n=member.failed_pin_count) }}{% endif %}</dd>
+  </dl>
+  <form method="post" class="form-grid">{{ csrf() }}<input type="hidden" name="action" value="update">
+    {{ field('full_name', t('field.full_name'), member.full_name, required=true) }}
+    <div class="field"><label for="f-type">{{ t('field.type') }}</label><select id="f-type" name="type"><option value="Student" {% if member.type=='Student' %}selected{% endif %}>{{ t('type.Student') }}</option><option value="Lecturer" {% if member.type=='Lecturer' %}selected{% endif %}>{{ t('type.Lecturer') }}</option></select></div>
+    {{ field('faculty', t('field.faculty'), member.faculty) }}
+    {{ field('email', t('field.email'), member.email, type='email', required=true) }}
+    {{ field('phone', t('field.phone'), member.phone, type='tel') }}
+    <div class="actions"><button class="btn secondary">{{ t('common.save') }}</button></div>
+  </form>
+  <div class="btnrow">
+    {% for action, label in [('suspend' if member.status=='Active' else 'reactivate', 'member.suspend' if member.status=='Active' else 'member.reactivate'), ('unlock','member.unlock'), ('resend','member.resend')] %}
+      <form method="post" class="inline">{{ csrf() }}<button class="btn small secondary" name="action" value="{{ action }}">{{ t(label) }}</button></form>
+    {% endfor %}
+    <form method="post" class="inline">{{ csrf() }}<input type="hidden" name="action" value="pin"><input name="pin" size="6" inputmode="numeric" placeholder="PIN" aria-label="{{ t('member.new_pin') }}"><button class="btn small secondary">{{ t('member.set_pin') }}</button></form>
+  </div>
+</section>
+<section>
+  <div class="card"><h2>{{ t('loans.title') }}</h2>
+    {% if loans %}<table class="table"><tbody>{% for l in loans %}<tr class="{% if l.overdue %}overdue{% endif %}"><td>{{ l.title_name }} <small><code>{{ l.barcode }}</code></small></td><td>{{ fdate(l.due_date) }}</td><td>{{ status(l.status) }}</td></tr>{% endfor %}</tbody></table>{% else %}<p class="muted">{{ t('loans.none') }}</p>{% endif %}
+  </div>
+  <div class="card"><h2>{{ t('fines.title') }}</h2>
+    {% if fines.items %}<ul class="plain">{% for f in fines.items %}<li>{{ f.title_name }} — {{ t('reason.' ~ f.reason) }} {{ vnd(f.amount) }}</li>{% endfor %}</ul><p><strong>{{ t('col.total') }}: {{ vnd(fines.total) }}</strong> <a class="btn small" href="{{ url_for('staff.cash', member=member.card_id) }}">{{ t('cash.title') }}</a></p>{% else %}<p class="muted">{{ t('pay.no_fines') }}</p>{% endif %}
+  </div>
+  <div class="card"><h2>{{ t('reservations.title') }}</h2>
+    {% if reservations %}<table class="table"><tbody>{% for r in reservations %}<tr><td>{{ r.title_name }}</td><td>{{ status(r.status) }}</td><td>{% if r.status in ['Waiting','Ready'] %}<form method="post" action="{{ url_for('staff.cancel_reservation', reservation_id=r.reservation_id) }}">{{ csrf() }}<button class="link">{{ t('common.cancel') }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table>{% else %}<p class="muted">{{ t('reservations.none') }}</p>{% endif %}
+  </div>
+  <div class="card"><h2>{{ t('payments.title') }}</h2>
+    {% if payments %}<ul class="plain">{% for p in payments %}<li>#{{ p.payment_id }} {{ fdatetime(p.created_at) }} · {{ t('method.' ~ p.method) }} · {{ status(p.status) }} · {{ vnd(p.amount) }} <a href="{{ url_for('staff.receipt', payment_id=p.payment_id) }}">{{ t('receipt.reprint') }}</a></li>{% endfor %}</ul>{% else %}<p class="muted">{{ t('payments.none') }}</p>{% endif %}
+  </div>
+</section>
+</div>
+{% endblock %}

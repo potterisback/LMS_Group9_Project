@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ t('dash.title') }}</h1>
+<div class="tiles">
+  <a class="tile" href="{{ url_for('staff.borrow') }}"><strong>{{ t('nav.borrow') }}</strong><span>UC008</span></a>
+  <a class="tile" href="{{ url_for('staff.return_book') }}"><strong>{{ t('nav.return') }}</strong><span>UC009</span></a>
+  <a class="tile" href="{{ url_for('staff.cash') }}"><strong>{{ t('cash.title') }}</strong><span>UC015</span></a>
+  <a class="tile" href="{{ url_for('staff.member_new') }}"><strong>{{ t('member.new') }}</strong><span>UC006</span></a>
+  <a class="tile" href="{{ url_for('staff.members') }}"><strong>{{ t('nav.members') }}</strong><span>UC007</span></a>
+  <a class="tile" href="{{ url_for('staff.titles') }}"><strong>{{ t('nav.catalog') }}</strong><span>UC003 · UC004</span></a>
+  <a class="tile {% if overdue %}warn{% endif %}" href="{{ url_for('staff.reports') }}"><strong>{{ overdue }}</strong><span>{{ t('dash.overdue') }}</span></a>
+  <a class="tile {% if flagged %}warn{% endif %}" href="{{ url_for('staff.payments') }}"><strong>{{ flagged }}</strong><span>{{ t('dash.flagged') }}</span></a>
+  <a class="tile" href="{{ url_for('staff.outbox') }}"><strong>{{ t('outbox.title') }}</strong><span>{{ t('outbox.sub') }}</span></a>
+  <a class="tile" href="{{ url_for('kiosk.home') }}" target="_blank"><strong>{{ t('kiosk.name') }}</strong><span>UC021 · UC022</span></a>
+  {% if actor.role == 'Administrator' %}
+  <a class="tile" href="{{ url_for('admin.audit') }}"><strong>{{ t('audit.title') }}</strong><span>NFR-13</span></a>
+  <a class="tile" href="{{ url_for('admin.tools') }}"><strong>{{ t('tools.title') }}</strong><span>{{ t('tools.sub') }}</span></a>
+  {% endif %}
+</div>
+{% endblock %}

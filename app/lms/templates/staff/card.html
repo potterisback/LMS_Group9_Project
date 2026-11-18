@@ -1,0 +1,10 @@
+<!doctype html><html lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ t('member.card') }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body class="cardpage"><div class="member-card">
+  <div class="mc-head">{{ t('app.name') }}</div>
+  <div class="mc-name">{{ member.full_name }}</div>
+  <div>{{ t('type.' ~ member.type) }}{% if member.faculty %} · {{ member.faculty }}{% endif %}</div>
+  <div>{{ t('field.university_id') }}: {{ member.university_id }}</div>
+  <div class="barcode" aria-label="{{ member.card_id }}">*{{ member.card_id }}*</div>
+  <div class="mc-id">{{ member.card_id }}</div>
+</div><p class="noprint center"><button class="btn" onclick="window.print()">{{ t('common.print') }}</button></p></body></html>

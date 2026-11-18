@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ t('nav.reports') }}</h1>
+<form method="get" class="card row">
+  <div class="field"><label for="since">{{ t('reports.since') }}</label><input id="since" type="date" name="since" value="{{ since }}"></div>
+  <div class="field"><label for="until">{{ t('reports.until') }}</label><input id="until" type="date" name="until" value="{{ until }}"></div>
+  <label class="check"><input type="checkbox" name="personal" value="1" {% if personal %}checked{% endif %}> {{ t('reports.personal') }}</label>
+  <button class="btn secondary">{{ t('search.apply') }}</button>
+</form>
+{% set q = {'since': since, 'until': until, 'personal': '1' if personal else ''} %}
+<div class="card"><h2>{{ t('reports.overdue') }} ({{ overdue|length }}) <a class="btn small secondary" href="{{ url_for('staff.report_csv', kind='overdue', **q) }}">CSV</a></h2>
+<table class="table"><thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.barcode') }}</th><th>{{ t('col.member') }}</th><th>{{ t('col.due') }}</th><th class="num">{{ t('reports.days') }}</th></tr></thead>
+<tbody>{% for r in overdue %}<tr><td>{{ r.title_name }}</td><td><code>{{ r.barcode }}</code></td><td>{% if personal %}{{ r.member_name }} ({{ r.card_id }}){% else %}#{{ r.member_id }}{% endif %}</td><td>{{ fdate(r.due_date) }}</td><td class="num">{{ r.days_overdue }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>{{ t('reports.popular') }} <a class="btn small secondary" href="{{ url_for('staff.report_csv', kind='popular', **q) }}">CSV</a></h2>
+<table class="table"><thead><tr><th>{{ t('col.title') }}</th><th>{{ t('col.author') }}</th><th class="num">{{ t('reports.loans') }}</th></tr></thead>
+<tbody>{% for r in popular %}<tr><td>{{ r.name }}</td><td>{{ r.authors or '' }}</td><td class="num">{{ r.loans }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>{{ t('reports.activity') }} <a class="btn small secondary" href="{{ url_for('staff.report_csv', kind='activity', **q) }}">CSV</a></h2>
+<table class="table"><thead><tr><th>{{ t('col.member') }}</th><th>{{ t('field.type') }}</th><th>{{ t('field.faculty') }}</th><th class="num">{{ t('reports.loans') }}</th><th class="num">{{ t('reports.late') }}</th></tr></thead>
+<tbody>{% for r in activity %}<tr><td>{{ r.full_name }}</td><td>{{ t('type.' ~ r.type) }}</td><td>{{ r.faculty or '' }}</td><td class="num">{{ r.loans }}</td><td class="num">{{ r.late_returns or 0 }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">{{ t('reports.print_hint') }}</p>
+{% endblock %}

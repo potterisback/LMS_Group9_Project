@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf, field with context %}
+{% block content %}
+<h1>{{ t('member.new') }}</h1>
+<form method="post" class="card form-grid" novalidate>
+  {{ csrf() }}
+  {{ field('full_name', t('field.full_name'), form.get('full_name'), required=true, errors=errors) }}
+  {{ field('university_id', t('field.university_id'), form.get('university_id'), required=true, errors=errors) }}
+  <div class="field {% if errors.get('type') %}has-error{% endif %}"><label for="f-type">{{ t('field.type') }} <span class="req">*</span></label>
+    <select id="f-type" name="type" required><option value="">—</option><option value="Student" {% if form.get('type')=='Student' %}selected{% endif %}>{{ t('type.Student') }}</option><option value="Lecturer" {% if form.get('type')=='Lecturer' %}selected{% endif %}>{{ t('type.Lecturer') }}</option></select>
+    {% if errors.get('type') %}<span class="field-error">{{ t(errors.get('type')) }}</span>{% endif %}</div>
+  {{ field('faculty', t('field.faculty'), form.get('faculty'), errors=errors) }}
+  {{ field('email', t('field.email'), form.get('email'), type='email', required=true, errors=errors) }}
+  {{ field('phone', t('field.phone'), form.get('phone'), type='tel', errors=errors) }}
+  <div class="actions"><button class="btn">{{ t('member.register') }}</button></div>
+</form>
+{% endblock %}

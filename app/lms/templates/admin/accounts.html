@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf, status with context %}
+{% block content %}
+<h1>{{ t('accounts.title') }}</h1>
+<table class="table"><thead><tr><th>{{ t('field.full_name') }}</th><th>{{ t('field.email') }}</th><th>{{ t('field.role') }}</th><th>{{ t('col.status') }}</th><th></th></tr></thead>
+<tbody>{% for a in accounts %}<tr><td>{{ a.full_name }}</td><td>{{ a.email }}</td>
+<td><form method="post" class="inline">{{ csrf() }}<input type="hidden" name="action" value="role"><input type="hidden" name="staff_id" value="{{ a.staff_id }}"><select name="role" aria-label="{{ t('field.role') }}" onchange="this.form.submit()">{% for r in ['Librarian','Administrator'] %}<option value="{{ r }}" {% if a.role==r %}selected{% endif %}>{{ t('role.' ~ r) }}</option>{% endfor %}</select></form></td>
+<td>{{ status(a.status) }}</td>
+<td class="btnrow"><form method="post" class="inline">{{ csrf() }}<input type="hidden" name="staff_id" value="{{ a.staff_id }}"><button class="link" name="action" value="{{ 'disable' if a.status=='Active' else 'enable' }}">{{ t('accounts.disable' if a.status=='Active' else 'accounts.enable') }}</button></form>
+<form method="post" class="inline">{{ csrf() }}<input type="hidden" name="staff_id" value="{{ a.staff_id }}"><input type="hidden" name="action" value="password"><input type="password" name="password" placeholder="{{ t('accounts.new_password') }}" aria-label="{{ t('accounts.new_password') }}" size="12"><button class="link">{{ t('accounts.reset') }}</button></form></td></tr>{% endfor %}</tbody></table>
+<h2>{{ t('accounts.create') }}</h2>
+<form method="post" class="card form-grid">{{ csrf() }}<input type="hidden" name="action" value="create">
+  <div class="field"><label for="n">{{ t('field.full_name') }}</label><input id="n" name="full_name" required></div>
+  <div class="field"><label for="e">{{ t('field.email') }}</label><input id="e" name="email" type="email" required></div>
+  <div class="field"><label for="r">{{ t('field.role') }}</label><select id="r" name="role"><option value="Librarian">{{ t('role.Librarian') }}</option><option value="Administrator">{{ t('role.Administrator') }}</option></select></div>
+  <div class="field"><label for="p">{{ t('field.password') }}</label><input id="p" name="password" type="password" minlength="8" required></div>
+  <div class="actions"><button class="btn">{{ t('accounts.create') }}</button></div>
+</form>
+{% endblock %}

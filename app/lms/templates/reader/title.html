@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import status with context %}
+{% block title %}{{ d.title.name }}{% endblock %}
+{% block content %}
+<p><a href="javascript:history.back()">← {{ t('common.back') }}</a></p>
+<div class="card">
+  <h1>{{ d.title.name }}</h1>
+  <dl class="grid-dl">
+    <dt>{{ t('col.author') }}</dt><dd>{{ d.title.authors or '—' }}</dd>
+    <dt>{{ t('col.publisher') }}</dt><dd>{{ d.title.publisher or '—' }}{% if d.title.year %}, {{ d.title.year }}{% endif %}</dd>
+    <dt>{{ t('col.isbn') }}</dt><dd><code>{{ d.title.isbn or '—' }}</code></dd>
+    <dt>{{ t('search.category') }}</dt><dd>{{ d.title.category or '—' }}</dd>
+    <dt>{{ t('col.available') }}</dt><dd><span class="avail {% if d.available %}yes{% else %}no{% endif %}">{{ t('search.n_of_m', n=d.available, m=d.total) }}</span>{% if d.queue %} · {{ t('title.queue', n=d.queue) }}{% endif %}</dd>
+  </dl>
+  {% if d.title.description %}<p>{{ d.title.description }}</p>{% endif %}
+  {% if d.can_reserve %}
+    <a class="btn" href="{{ url_for('reader.reserve', title_id=d.title.title_id) }}">{{ t('reserve.button') }}</a>
+    {% if not actor %}<small class="muted">{{ t('reserve.login_needed') }}</small>{% endif %}
+  {% elif d.available %}
+    <p class="note">{{ t('title.borrow_at_desk') }}</p>
+  {% endif %}
+</div>
+<h2>{{ t('title.copies') }}</h2>
+<table class="table">
+  <thead><tr><th>{{ t('col.barcode') }}</th><th>{{ t('col.location') }}</th><th>{{ t('col.status') }}</th></tr></thead>
+  <tbody>{% for c in d.copies %}<tr><td><code>{{ c.barcode }}</code></td><td>{{ c.location or '' }}</td><td>{{ status(c.status) }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block content %}
+<h1>{{ t('tools.title') }}</h1>
+<div class="card"><h2>{{ t('tools.jobs') }}</h2><p class="muted">{{ t('tools.jobs_explain') }}</p>
+<form method="post">{{ csrf() }}<button class="btn" name="action" value="jobs">{{ t('tools.run_jobs') }}</button></form></div>
+{% if demo %}
+<div class="card"><h2>{{ t('tools.demo_date') }}</h2><p class="muted">{{ t('tools.demo_explain') }}</p>
+<p>{{ t('tools.today', date=fdate(today), n=offset) }}</p>
+<form method="post" class="row">{{ csrf() }}<input type="hidden" name="action" value="demo_date"><input type="number" name="days" value="{{ offset }}" aria-label="{{ t('tools.days') }}"><button class="btn secondary">{{ t('common.save') }}</button></form></div>
+{% endif %}
+{% endblock %}

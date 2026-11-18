@@ -1,0 +1,17 @@
+{% extends "kiosk/base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block active %}data-active="1"{% endblock %}
+{% block content %}
+<h1 class="kiosk-h">{{ t('kiosk.return_scan') }}</h1>
+{% if result %}
+  <div class="kcard ok"><h2>✔ {{ result.loan.title_name }}</h2>
+  {% if result.total_fine %}<p class="big danger">{{ t('kiosk.fine_created', amount=result.total_fine) }}</p><p>{{ t('kiosk.fine_where') }}</p>{% else %}<p class="big">{{ t('kiosk.returned_ok') }}</p>{% endif %}</div>
+{% endif %}
+<form method="post" class="kiosk-form">{{ csrf() }}<label class="sr" for="barcode">{{ t('col.barcode') }}</label><input id="barcode" name="barcode" class="kinput" autofocus autocomplete="off" placeholder="T01-C1"><button class="kbtn">{{ t('kiosk.return') }}</button></form>
+{% if returned %}
+<form method="post" action="{{ url_for('kiosk.return_finish') }}" class="kiosk-finish">{{ csrf() }}
+  <button class="kbtn" name="receipt" value="print">🖨 {{ t('kiosk.finish_print') }}</button>
+  <button class="kbtn alt" name="receipt" value="email">✉ {{ t('kiosk.finish_email') }}</button></form>
+{% endif %}
+<form method="post" action="{{ url_for('kiosk.cancel') }}">{{ csrf() }}<button class="kbtn ghost">{{ t('kiosk.done') }}</button></form>
+{% endblock %}

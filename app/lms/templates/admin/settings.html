@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "fragments/macros.html" import csrf with context %}
+{% block content %}
+<h1>{{ t('settings.title') }}</h1>
+<p class="muted">{{ t('settings.explain') }}</p>
+<form method="post" class="card">{{ csrf() }}
+<table class="table"><thead><tr><th>{{ t('settings.rule') }}</th><th>{{ t('settings.value') }}</th></tr></thead>
+<tbody>{% for s in settings %}<tr><td><label for="s-{{ s.key }}">{{ t('setting.' ~ s.key) }}</label><br><small class="muted"><code>{{ s.key }}</code></small></td><td><input id="s-{{ s.key }}" name="{{ s.key }}" type="number" min="{{ s.min }}" value="{{ s.value }}" required></td></tr>{% endfor %}</tbody></table>
+<button class="btn">{{ t('common.save') }}</button></form>
+{% endblock %}

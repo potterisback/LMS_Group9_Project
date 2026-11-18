@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  actor L as Librarian
+  participant W as web/staff.py<br/>(controller)
+  participant C as CirculationService
+  participant R as LendingRules
+  participant Rep as Repositories
+  participant DB as Database
+  L->>W: scan member card
+  W->>C: start_borrow(card)
+  C->>Rep: members.find_by_card / count_active_loans / unpaid fines
+  C->>R: loan_limit (BR1), BR5
+  C-->>W: Eligibility (ok / reason)
+  L->>W: scan copy barcode
+  W->>C: check_copy(member, barcode)
+  C-->>W: CopyCheck(title, due date = today + 14)
+  L->>W: Confirm loan
+  W->>C: confirm_borrow(actor, member, barcode, Desk)
+  C->>DB: BEGIN IMMEDIATE
+  C->>Rep: copies.find_by_barcode, re-check eligibility
+  alt copy reserved for this member
+    C->>Rep: reservations.save(fulfil)
+  end
+  C->>Rep: loans.add(Loan) · copies.save(Borrowed, version+1)
+  C->>Rep: audit.log(LOAN_CREATED)
+  C->>DB: COMMIT
+  alt optimistic lock / unique index conflict
+    C-->>W: BusinessError(error.concurrent)
+  else database error
+    C->>DB: ROLLBACK
+    C-->>W: BusinessError(error.database) – nothing saved
+  end
+  C-->>W: loan view
+  W-->>L: "Loan recorded", slip on finish
